@@ -1,0 +1,60 @@
+{
+ "slug": "noticia_muestras_voz",
+ "estilo": "viva",
+ "voice": {
+  "engine": "elevenlabs",
+  "voice_id": "Iohr8NC0THLcVZXLaHlP"
+ },
+ "scenes": [
+  {
+   "id": "v0",
+   "lines": [
+    {
+     "text": "Ciento ochenta y seis escaños. PP, Vox y UPN suman mayoría absoluta… y el PSOE se queda en ciento diecisiete.",
+     "tono": "energia",
+     "voice_id": "Iohr8NC0THLcVZXLaHlP"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "lines": [
+    {
+     "text": "Ciento ochenta y seis escaños. PP, Vox y UPN suman mayoría absoluta… y el PSOE se queda en ciento diecisiete.",
+     "tono": "energia",
+     "voice_id": "iJQjCIhyynnZMKT6NN3H"
+    }
+   ]
+  },
+  {
+   "id": "v2",
+   "lines": [
+    {
+     "text": "Ciento ochenta y seis escaños. PP, Vox y UPN suman mayoría absoluta… y el PSOE se queda en ciento diecisiete.",
+     "tono": "energia",
+     "voice_id": "4L2A19qwD3pMcNlt484F"
+    }
+   ]
+  },
+  {
+   "id": "v3",
+   "lines": [
+    {
+     "text": "Ciento ochenta y seis escaños. PP, Vox y UPN suman mayoría absoluta… y el PSOE se queda en ciento diecisiete.",
+     "tono": "energia",
+     "voice_id": "cfU714yVeokYQrpdyev5"
+    }
+   ]
+  },
+  {
+   "id": "v4",
+   "lines": [
+    {
+     "text": "Ciento ochenta y seis escaños. PP, Vox y UPN suman mayoría absoluta… y el PSOE se queda en ciento diecisiete.",
+     "tono": "energia",
+     "voice_id": "gpMzl7dbkfC9dIxAqQZT"
+    }
+   ]
+  }
+ ]
+}

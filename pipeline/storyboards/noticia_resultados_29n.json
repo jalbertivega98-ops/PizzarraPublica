@@ -10,11 +10,11 @@
    "id": "e0",
    "lines": [
     {
-     "text": "181 escaños.",
+     "text": "186 escaños.",
      "tono": "remate"
     },
     {
-     "text": "PP, Vox y UPN tienen mayoría absoluta, con 5 de margen.",
+     "text": "PP, Vox y UPN tienen mayoría absoluta, con 10 de margen.",
      "tono": "energia"
     }
    ]
@@ -23,11 +23,11 @@
    "id": "e1",
    "lines": [
     {
-     "text": "El PP gana con 130 diputados. El PSOE se queda en 116.",
+     "text": "El PP gana con 134 diputados. El PSOE se queda en 117.",
      "tono": "normal"
     },
     {
-     "text": "Vox, 49. Y la línea de 176… está justo ahí.",
+     "text": "Vox, 50. Y la línea de 176… está justo ahí.",
      "tono": "intriga"
     }
    ]
@@ -36,7 +36,7 @@
    "id": "e2",
    "lines": [
     {
-     "text": "Comparado con 2023: Vox sube 16 escaños. El PSOE pierde 5.",
+     "text": "Comparado con 2023: Vox sube 17 escaños. El PSOE pierde 4.",
      "tono": "sorpresa"
     },
     {

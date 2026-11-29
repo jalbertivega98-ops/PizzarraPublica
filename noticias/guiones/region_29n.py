@@ -7,12 +7,14 @@ import os
 import sys
 
 DATOS = {
-    "cataluna": dict(nombre="Cataluña", total=48, centro=[1.6, 41.75], zoom=3.4, escrutado="90",
+    "cataluna": dict(nombre="Cataluña", total=48,
+                     gancho=["Con los resultados prácticamente cerrados en Cataluña, ya podemos saber que el PSC gana… pero pierde 4 escaños.", "Y ERC se dispara: de 7 a 11."], centro=[1.6, 41.75], zoom=3.4, escrutado="90",
                      provincias=["Barcelona", "Tarragona", "Lérida", "Gerona"],
                      # (etiqueta, escaños hoy, color, escaños 2023 o None)
                      partidos=[("PSC", 15, "PSOE", 19), ("PP", 9, "PP", 6), ("ERC", 11, "#F2B400", 7), ("JUNTS", 5, "#20C0B0", 7),
                                ("VOX", 5, "VOX", 2), ("F. AMPLIO", 3, "FRENTE AMPLIO", 7)]),
-    "madrid": dict(nombre="Madrid", total=38, linea_mapa="Y ojo: Madrid reparte este año un escaño más, 38.", centro=[-3.7, 40.5], zoom=6.5, escrutado="90",
+    "madrid": dict(nombre="Madrid", total=38,
+                   gancho=["Con los resultados prácticamente cerrados en Madrid, ya podemos saber que el PP arrasa: 17 de 38 diputados.", "Vox sube a 6. Y el PSOE, clavado en 10."], linea_mapa="Y ojo: Madrid reparte este año un escaño más, 38.", centro=[-3.7, 40.5], zoom=6.5, escrutado="90",
                    provincias=["Madrid"],
                    partidos=[("PP", 17, "PP", 16), ("PSOE", 10, "PSOE", 10), ("VOX", 6, "VOX", 5), ("F. AMPLIO", 5, "FRENTE AMPLIO", 6)]),
 }
@@ -33,9 +35,7 @@ def guion(r, d):
     esc = [
         dict(tipo="titular", texto=f"{gan} {n}", color=ps[0][2] if ps[0][2].startswith("#") else ps[0][2], sub=f"{d['nombre'].upper()} · {d['total']} ESCAÑOS\n{verbo} con {n} diputados",
              golpe=str(n), segundo=nom_salto.split()[0], texto2=f"{nom_salto.upper()} {s}", fuente=f,
-             lineas=[{"text": f"{d['nombre']}: {verbo}, con {n} de los {d['total']} diputados.", "tono": "energia"},
-                     {"text": (f"Y el gran cambio es {'' if nom_salto in ('ERC', 'JUNTS', 'VOX') else 'el '}{nom_salto.title().replace('Psc','PSC').replace('Psoe','PSOE').replace('Pp','PP').replace('Erc','ERC')}: {'sube' if salto[1] > 0 else 'pierde'} {abs(salto[1])} respecto a 2023."
-                              if abs(salto[1]) > 1 else f"Y {nom_salto.title()} {'gana' if salto[1] > 0 else 'pierde'} un escaño respecto a 2023."), "tono": "sorpresa"}]),
+             lineas=[{"text": d["gancho"][0], "tono": "energia"}, {"text": d["gancho"][1], "tono": "sorpresa"}]),
         dict(tipo="mapa", titulo=f"{d['nombre'].upper()} HA VOTADO", resalta=d["provincias"], centro=d["centro"], zoom=d["zoom"], fuente=f,
              etiquetas=[dict(pos=[d["centro"][0], d["centro"][1] + 0.15 * 6.5 / d["zoom"]], texto=f"{gan} {n}")],
              lineas=[{"text": d.get("linea_mapa") or f"Así queda el reparto de sus {d['total']} escaños.", "tono": "normal"}]),
@@ -43,7 +43,7 @@ def guion(r, d):
              items=[dict(label=f"{p[0]}  ({('Sumar ' if p[0] == 'F. AMPLIO' else '') + str(p[3]) if p[3] is not None else '—'})", valor=p[1], color=p[2]) for p in ps[:6]], fuente=f,
              lineas=[{"text": ". ".join(f"{p[0].title().replace('Psc','PSC').replace('Psoe','PSOE').replace('Pp','PP').replace('Erc','ERC').replace('F. Amplio','Frente Amplio')} {p[1]}" for p in ps[:5]) + ".", "tono": "normal"}]),
         dict(tipo="cierre", pregunta="¿TE LO ESPERABAS?", cta="SÍGUEME PARA MÁS",
-             lineas=[{"text": f"¿Te esperabas este resultado en {d['nombre']}? Te leo en comentarios.", "tono": "energia"}]),
+             lineas=[{"text": f"¿Te lo esperabas? Comenta y etiqueta a alguien de {d['nombre']}.", "tono": "energia"}]),
     ]
     return dict(slug=f"resultados_{r}", titulo=f"29N en {d['nombre']}", etiqueta="RESULTADOS", antetitulo=f"{d['escrutado']} % ESCRUTADO",
                 escenas=esc, portada_t=1.6, musica=0.55, hype=True, voz="gpMzl7dbkfC9dIxAqQZT")

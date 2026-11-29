@@ -10,12 +10,12 @@
    "id": "e0",
    "lines": [
     {
-     "text": "187 escaños.",
-     "tono": "hype_remate"
+     "text": "Con los resultados prácticamente cerrados de las elecciones de hoy, ya podemos saber que Sánchez pierde el Gobierno.",
+     "tono": "hype"
     },
     {
-     "text": "PP, Vox y UPN tienen mayoría absoluta, con 11 de margen.",
-     "tono": "hype"
+     "text": "PP, Vox y UPN suman ciento ochenta y siete escaños. Mayoría absoluta.",
+     "tono": "hype_remate"
     }
    ]
   },
@@ -23,11 +23,7 @@
    "id": "e1",
    "lines": [
     {
-     "text": "El PP gana con 132 diputados. El PSOE se queda en 115.",
-     "tono": "hype"
-    },
-    {
-     "text": "Vox, 53. Y la línea de 176… la pasan de largo.",
+     "text": "El PP gana con ciento treinta y dos. El PSOE se queda en ciento quince. Y Vox se dispara: cincuenta y tres.",
      "tono": "hype"
     }
    ]
@@ -36,12 +32,12 @@
    "id": "e2",
    "lines": [
     {
-     "text": "Comparado con 2023: Vox sube 20 escaños. El PSOE pierde 6.",
+     "text": "Vox gana veinte escaños respecto a dos mil veintitrés. Nadie sube tanto.",
      "tono": "hype"
     },
     {
-     "text": "Y el PP… baja respecto a 2023, pero gana.",
-     "tono": "hype"
+     "text": "Y Sánchez ya ha llamado a Feijóo para felicitarle.",
+     "tono": "hype_remate"
     }
    ]
   },
@@ -49,24 +45,7 @@
    "id": "e3",
    "lines": [
     {
-     "text": "¿Y ahora qué? Se forman las Cortes, el Rey consulta a los partidos… y llega la investidura.",
-     "tono": "hype"
-    },
-    {
-     "text": "En la primera votación hacen falta 176.",
-     "tono": "hype_remate"
-    }
-   ]
-  },
-  {
-   "id": "e4",
-   "lines": [
-    {
-     "text": "Y Sánchez ya ha llamado a Feijóo para felicitarle.",
-     "tono": "hype_remate"
-    },
-    {
-     "text": "¿Gobierno de PP y Vox? Te leo en comentarios.",
+     "text": "¿Gobierno de PP y Vox: buena noticia o mala? Te leo en comentarios.",
      "tono": "hype"
     }
    ]

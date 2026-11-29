@@ -30,12 +30,48 @@ def key(voice, model, text, tono):
     return hashlib.sha1(f"{voice}|{model}|{text}|viva:{tono}".encode()).hexdigest()[:16]
 
 
+# ---------- números en letra (la voz de ElevenLabs lee las cifras en inglés) ----------
+import re
+_U = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve".split()
+_D = {3: "treinta", 4: "cuarenta", 5: "cincuenta", 6: "sesenta", 7: "setenta", 8: "ochenta", 9: "noventa"}
+_C = {1: "ciento", 2: "doscientos", 3: "trescientos", 4: "cuatrocientos", 5: "quinientos", 6: "seiscientos", 7: "setecientos", 8: "ochocientos", 9: "novecientos"}
+
+
+def en_letra(n):
+    if n < 30:
+        return _U[n]
+    if n < 100:
+        d, u = divmod(n, 10)
+        return _D[d] + ("" if u == 0 else " y " + _U[u])
+    if n < 1000:
+        if n == 100:
+            return "cien"
+        c, r = divmod(n, 100)
+        return _C[c] + ("" if r == 0 else " " + en_letra(r))
+    if n < 1000000:
+        m, r = divmod(n, 1000)
+        return ("mil" if m == 1 else en_letra(m) + " mil") + ("" if r == 0 else " " + en_letra(r))
+    return str(n)
+
+
+def numeros_es(texto):
+    texto = re.sub(r"(\d+),(\d+)", lambda m: f"{en_letra(int(m.group(1)))} coma {en_letra(int(m.group(2)))}", texto)
+    texto = re.sub(r"\+(\d+)", lambda m: "más " + en_letra(int(m.group(1))), texto)
+    texto = re.sub(r"(\d+) ?%", lambda m: en_letra(int(m.group(1))) + " por ciento", texto)
+    texto = re.sub(r"\d+", lambda m: en_letra(int(m.group(0))), texto)
+    # apócope ante sustantivo masculino: «veintiún escaños», «treinta y un diputados»
+    texto = re.sub(r"\bveintiuno (?=(escaños?|diputados?|votos?)\b)", "veintiún ", texto)
+    return re.sub(r"\buno (?=(escaños?|diputados?|votos?)\b)", "un ", texto)
+
+
 HYPE = None  # si el guion trae "hype": true, todas las frases usan el tono hype (remate → hype_remate)
 
 
 def lineas(esc):
     ls = esc.get("lineas") or [esc["linea"]]
     ls = [dict(l) if isinstance(l, dict) else {"text": l} for l in ls]
+    for l in ls:
+        l["text"] = numeros_es(l["text"])
     if HYPE:
         for l in ls:
             l["tono"] = "hype_remate" if l.get("tono") == "remate" else "hype"
@@ -160,7 +196,7 @@ def linea_tiempo(g, out_dir):
     for e in escenas:
         for campo in ("golpe", "segundo"):
             if isinstance(e.get(campo), str):
-                e[campo + "_t"] = instante(e, e[campo])
+                e[campo + "_t"] = instante(e, numeros_es(e[campo]).split()[0])
     # audio
     n = int(dur * SR)
     voz = np.zeros(n)

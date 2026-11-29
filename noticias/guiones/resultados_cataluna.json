@@ -15,11 +15,11 @@
    "fuente": "Interior, escrutinio provisional · 90 % escrutado",
    "lineas": [
     {
-     "text": "Cataluña: gana el PSC, con 15 de los 48 diputados.",
+     "text": "Con los resultados prácticamente cerrados en Cataluña, ya podemos saber que el PSC gana… pero pierde 4 escaños.",
      "tono": "energia"
     },
     {
-     "text": "Y el gran cambio es ERC: sube 4 respecto a 2023.",
+     "text": "Y ERC se dispara: de 7 a 11.",
      "tono": "sorpresa"
     }
    ]
@@ -105,7 +105,7 @@
    "cta": "SÍGUEME PARA MÁS",
    "lineas": [
     {
-     "text": "¿Te esperabas este resultado en Cataluña? Te leo en comentarios.",
+     "text": "¿Te lo esperabas? Comenta y etiqueta a alguien de Cataluña.",
      "tono": "energia"
     }
    ]

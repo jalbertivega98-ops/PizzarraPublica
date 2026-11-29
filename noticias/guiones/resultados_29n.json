@@ -11,12 +11,12 @@
    "sub": "PP + VOX + UPN\nMayoría absoluta con 11 de margen",
    "lineas": [
     {
-     "text": "187 escaños.",
-     "tono": "remate"
+     "text": "Con los resultados prácticamente cerrados de las elecciones de hoy, ya podemos saber que Sánchez pierde el Gobierno.",
+     "tono": "energia"
     },
     {
-     "text": "PP, Vox y UPN tienen mayoría absoluta, con 11 de margen.",
-     "tono": "energia"
+     "text": "PP, Vox y UPN suman 187 escaños. Mayoría absoluta.",
+     "tono": "remate"
     }
    ],
    "golpe": "187",
@@ -56,12 +56,8 @@
    ],
    "lineas": [
     {
-     "text": "El PP gana con 132 diputados. El PSOE se queda en 115.",
+     "text": "El PP gana con 132. El PSOE se queda en 115. Y Vox se dispara: 53.",
      "tono": "normal"
-    },
-    {
-     "text": "Vox, 53. Y la línea de 176… la pasan de largo.",
-     "tono": "intriga"
     }
    ],
    "fuente": "Interior, escrutinio provisional · 90 % escrutado"
@@ -95,44 +91,15 @@
    ],
    "lineas": [
     {
-     "text": "Comparado con 2023: Vox sube 20 escaños. El PSOE pierde 6.",
+     "text": "Vox gana 20 escaños respecto a 2023. Nadie sube tanto.",
      "tono": "sorpresa"
     },
     {
-     "text": "Y el PP… baja respecto a 2023, pero gana.",
-     "tono": "normal"
-    }
-   ],
-   "fuente": "Interior · resultados de 2023 (PP 137, PSOE 121, Vox 33, Sumar 31)"
-  },
-  {
-   "tipo": "lista",
-   "titulo": "¿Y AHORA QUÉ?",
-   "items": [
-    {
-     "texto": "Se constituyen las nuevas Cortes",
-     "color": "#FFD400"
-    },
-    {
-     "texto": "El Rey abre la ronda de consultas",
-     "color": "#1D84CE"
-    },
-    {
-     "texto": "Investidura: 176 en la 1.ª votación",
-     "color": "#FF2D3D"
-    }
-   ],
-   "lineas": [
-    {
-     "text": "¿Y ahora qué? Se forman las Cortes, el Rey consulta a los partidos… y llega la investidura.",
-     "tono": "normal"
-    },
-    {
-     "text": "En la primera votación hacen falta 176.",
+     "text": "Y Sánchez ya ha llamado a Feijóo para felicitarle.",
      "tono": "remate"
     }
    ],
-   "fuente": "Constitución, art. 99"
+   "fuente": "Interior · resultados de 2023 (PP 137, PSOE 121, Vox 33, Sumar 31)"
   },
   {
    "tipo": "cierre",
@@ -140,11 +107,7 @@
    "cta": "SÍGUEME PARA MÁS",
    "lineas": [
     {
-     "text": "Y Sánchez ya ha llamado a Feijóo para felicitarle.",
-     "tono": "remate"
-    },
-    {
-     "text": "¿Gobierno de PP y Vox? Te leo en comentarios.",
+     "text": "¿Gobierno de PP y Vox: buena noticia o mala? Te leo en comentarios.",
      "tono": "energia"
     }
    ]

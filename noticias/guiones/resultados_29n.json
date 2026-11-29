@@ -1,0 +1,155 @@
+{
+ "slug": "resultados_29n",
+ "titulo": "PP + Vox: 176",
+ "etiqueta": "EN DIRECTO",
+ "antetitulo": "29N · RESULTADOS",
+ "escenas": [
+  {
+   "tipo": "titular",
+   "texto": "176",
+   "color": "#FFD400",
+   "sub": "PP + VOX + UPN\nJusto la mayoría absoluta. Ni un escaño de margen",
+   "lineas": [
+    {
+     "text": "Ciento setenta y seis.",
+     "tono": "remate"
+    },
+    {
+     "text": "PP, Vox y UPN suman la mayoría absoluta… por un solo escaño.",
+     "tono": "energia"
+    }
+   ],
+   "golpe": "Ciento",
+   "segundo": "escaño",
+   "texto2": "NI UNO DE MARGEN",
+   "fuente": "Interior, escrutinio provisional · 20 % escrutado"
+  },
+  {
+   "tipo": "hemiciclo",
+   "titulo": "ASÍ QUEDA EL CONGRESO",
+   "partidos": [
+    {
+     "label": "F. AMPLIO",
+     "escanos": 11,
+     "color": "FRENTE AMPLIO"
+    },
+    {
+     "label": "OTROS",
+     "escanos": 34,
+     "color": "OTROS"
+    },
+    {
+     "label": "PSOE",
+     "escanos": 114,
+     "color": "PSOE"
+    },
+    {
+     "label": "PP+UPN",
+     "escanos": 130,
+     "color": "PP"
+    },
+    {
+     "label": "VOX",
+     "escanos": 46,
+     "color": "VOX"
+    }
+   ],
+   "lineas": [
+    {
+     "text": "El PP gana con 128 diputados. El PSOE se queda en 114.",
+     "tono": "normal"
+    },
+    {
+     "text": "Vox, 46. Y la línea de 176… está justo ahí.",
+     "tono": "intriga"
+    }
+   ],
+   "fuente": "Interior, escrutinio provisional · 20 % escrutado"
+  },
+  {
+   "tipo": "barras",
+   "titulo": "ESCAÑOS: 2023 → HOY",
+   "sufijo": "",
+   "max": 140,
+   "items": [
+    {
+     "label": "PP  (2023: 137)",
+     "valor": 128,
+     "color": "PP"
+    },
+    {
+     "label": "PSOE  (2023: 121)",
+     "valor": 114,
+     "color": "PSOE"
+    },
+    {
+     "label": "VOX  (2023: 33)",
+     "valor": 46,
+     "color": "VOX"
+    },
+    {
+     "label": "F. AMPLIO  (Sumar 2023: 31)",
+     "valor": 11,
+     "color": "FRENTE AMPLIO"
+    }
+   ],
+   "lineas": [
+    {
+     "text": "Comparado con 2023: Vox sube 13 escaños. El PSOE pierde 7.",
+     "tono": "sorpresa"
+    },
+    {
+     "text": "Y el PP… baja respecto a 2023, pero gana.",
+     "tono": "normal"
+    }
+   ],
+   "fuente": "Interior · resultados de 2023 (PP 137, PSOE 121, Vox 33, Sumar 31)"
+  },
+  {
+   "tipo": "lista",
+   "titulo": "¿Y AHORA QUÉ?",
+   "items": [
+    {
+     "texto": "Se constituyen las nuevas Cortes",
+     "color": "#FFD400"
+    },
+    {
+     "texto": "El Rey abre la ronda de consultas",
+     "color": "#1D84CE"
+    },
+    {
+     "texto": "Investidura: 176 en la 1.ª votación",
+     "color": "#FF2D3D"
+    }
+   ],
+   "lineas": [
+    {
+     "text": "¿Y ahora qué? Se forman las Cortes, el Rey consulta a los partidos… y llega la investidura.",
+     "tono": "normal"
+    },
+    {
+     "text": "En la primera votación hacen falta 176.",
+     "tono": "remate"
+    }
+   ],
+   "fuente": "Constitución, art. 99"
+  },
+  {
+   "tipo": "cierre",
+   "pregunta": "¿GOBIERNO PP-VOX?",
+   "cta": "SÍGUEME PARA EL FINAL",
+   "lineas": [
+    {
+     "text": "¿Gobierno de PP y Vox? Te leo en comentarios.",
+     "tono": "energia"
+    },
+    {
+     "text": "Y sígueme: el recuento no ha terminado.",
+     "tono": "normal"
+    }
+   ]
+  }
+ ],
+ "portada_t": 1.6,
+ "musica": 0.55
+}

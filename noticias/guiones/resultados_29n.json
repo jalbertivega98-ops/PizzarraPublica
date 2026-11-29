@@ -1,28 +1,28 @@
 {
  "slug": "resultados_29n",
- "titulo": "PP + Vox: 176",
+ "titulo": "PP + Vox: 181",
  "etiqueta": "EN DIRECTO",
  "antetitulo": "29N · RESULTADOS",
  "escenas": [
   {
    "tipo": "titular",
-   "texto": "176",
+   "texto": "181",
    "color": "#FFD400",
-   "sub": "PP + VOX + UPN\nJusto la mayoría absoluta. Ni un escaño de margen",
+   "sub": "PP + VOX + UPN\nMayoría absoluta con 5 de margen",
    "lineas": [
     {
-     "text": "Ciento setenta y seis.",
+     "text": "181 escaños.",
      "tono": "remate"
     },
     {
-     "text": "PP, Vox y UPN suman la mayoría absoluta… por un solo escaño.",
+     "text": "PP, Vox y UPN tienen mayoría absoluta, con 5 de margen.",
      "tono": "energia"
     }
    ],
-   "golpe": "Ciento",
-   "segundo": "escaño",
-   "texto2": "NI UNO DE MARGEN",
-   "fuente": "Interior, escrutinio provisional · 20 % escrutado"
+   "golpe": "181",
+   "segundo": "mayoría",
+   "texto2": "MAYORÍA ABSOLUTA",
+   "fuente": "Interior, escrutinio provisional · 30 % escrutado"
   },
   {
    "tipo": "hemiciclo",
@@ -40,31 +40,31 @@
     },
     {
      "label": "PSOE",
-     "escanos": 114,
+     "escanos": 116,
      "color": "PSOE"
     },
     {
      "label": "PP+UPN",
-     "escanos": 130,
+     "escanos": 132,
      "color": "PP"
     },
     {
      "label": "VOX",
-     "escanos": 46,
+     "escanos": 49,
      "color": "VOX"
     }
    ],
    "lineas": [
     {
-     "text": "El PP gana con 128 diputados. El PSOE se queda en 114.",
+     "text": "El PP gana con 130 diputados. El PSOE se queda en 116.",
      "tono": "normal"
     },
     {
-     "text": "Vox, 46. Y la línea de 176… está justo ahí.",
+     "text": "Vox, 49. Y la línea de 176… está justo ahí.",
      "tono": "intriga"
     }
    ],
-   "fuente": "Interior, escrutinio provisional · 20 % escrutado"
+   "fuente": "Interior, escrutinio provisional · 30 % escrutado"
   },
   {
    "tipo": "barras",
@@ -74,17 +74,17 @@
    "items": [
     {
      "label": "PP  (2023: 137)",
-     "valor": 128,
+     "valor": 130,
      "color": "PP"
     },
     {
      "label": "PSOE  (2023: 121)",
-     "valor": 114,
+     "valor": 116,
      "color": "PSOE"
     },
     {
      "label": "VOX  (2023: 33)",
-     "valor": 46,
+     "valor": 49,
      "color": "VOX"
     },
     {
@@ -95,7 +95,7 @@
    ],
    "lineas": [
     {
-     "text": "Comparado con 2023: Vox sube 13 escaños. El PSOE pierde 7.",
+     "text": "Comparado con 2023: Vox sube 16 escaños. El PSOE pierde 5.",
      "tono": "sorpresa"
     },
     {

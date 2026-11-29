@@ -1,0 +1,75 @@
+{
+ "slug": "noticia_resultados_29n",
+ "estilo": "viva",
+ "voice": {
+  "engine": "elevenlabs",
+  "voice_id": "Iohr8NC0THLcVZXLaHlP"
+ },
+ "scenes": [
+  {
+   "id": "e0",
+   "lines": [
+    {
+     "text": "181 escaños.",
+     "tono": "remate"
+    },
+    {
+     "text": "PP, Vox y UPN tienen mayoría absoluta, con 5 de margen.",
+     "tono": "energia"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "lines": [
+    {
+     "text": "El PP gana con 130 diputados. El PSOE se queda en 116.",
+     "tono": "normal"
+    },
+    {
+     "text": "Vox, 49. Y la línea de 176… está justo ahí.",
+     "tono": "intriga"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "lines": [
+    {
+     "text": "Comparado con 2023: Vox sube 16 escaños. El PSOE pierde 5.",
+     "tono": "sorpresa"
+    },
+    {
+     "text": "Y el PP… baja respecto a 2023, pero gana.",
+     "tono": "normal"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "lines": [
+    {
+     "text": "¿Y ahora qué? Se forman las Cortes, el Rey consulta a los partidos… y llega la investidura.",
+     "tono": "normal"
+    },
+    {
+     "text": "En la primera votación hacen falta 176.",
+     "tono": "remate"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "lines": [
+    {
+     "text": "¿Gobierno de PP y Vox? Te leo en comentarios.",
+     "tono": "energia"
+    },
+    {
+     "text": "Y sígueme: el recuento no ha terminado.",
+     "tono": "normal"
+    }
+   ]
+  }
+ ]
+}

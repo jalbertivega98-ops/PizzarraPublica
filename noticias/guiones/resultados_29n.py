@@ -5,9 +5,9 @@ import json
 import os
 
 DATOS = dict(
-    escrutado="20",            # % escrutado (texto)
-    hora="21:27",
-    pp=128, upn=2, psoe=114, vox=46, fa=11,
+    escrutado="30",            # % escrutado (texto)
+    hora="21:35",
+    pp=130, upn=2, psoe=116, vox=49, fa=11,
     otros=[("ERC", 10), ("BILDU", 7), ("JUNTS", 5), ("ADELANTE", 4), ("PNV", 3), ("COMPROMÍS", 3), ("BNG", 2)],
     participacion=None,        # % final si se conoce, p. ej. "77,9"
     fuente="Interior, escrutinio provisional",

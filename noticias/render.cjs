@@ -19,7 +19,7 @@ const fs = require('fs'), path = require('path'), { spawn } = require('child_pro
   }
   const FPS = 30, N = Math.ceil(TL.dur * FPS), mp4 = path.join(out, TL.slug + '.mp4');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-    '-i', path.join(out, 'audio.wav'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '7M', '-bufsize', '14M',
+    '-i', path.join(out, 'audio.wav'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-maxrate', '5M', '-bufsize', '10M',
     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mp4], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0; f < N; f++) {
     await page.evaluate(t => window.draw(t), f / FPS);

@@ -61,7 +61,7 @@ def guion(d):
              lineas=[{"text": "¿Gobierno de PP y Vox? Te leo en comentarios.", "tono": "energia"},
                      {"text": "Y sígueme: el recuento no ha terminado.", "tono": "normal"}]),
     ]
-    return dict(slug="resultados_29n", titulo="PP + Vox: " + gancho, etiqueta="EN DIRECTO", antetitulo="29N · RESULTADOS",
+    return dict(slug="resultados_29n", titulo="PP + Vox: " + gancho, etiqueta="EN DIRECTO", antetitulo=f"{d['escrutado']} % ESCRUTADO",
                 escenas=esc, portada_t=1.6, musica=0.55)
 
 

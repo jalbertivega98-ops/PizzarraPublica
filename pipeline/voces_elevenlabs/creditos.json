@@ -4,12 +4,12 @@
  "limite": null,
  "quedan": 0,
  "se_renueva": null,
- "consultado": "2026-11-29 21:59 UTC",
+ "consultado": "2026-11-29 22:01 UTC",
  "error": {
   "type": "authentication_error",
   "code": "unauthorized",
   "message": "The API key you used is missing the permission user_read to execute this operation.",
   "status": "missing_permissions",
-  "request_id": "f4e74782718f4402933b328268d72e9f"
+  "request_id": "763a1076d88fe5b16ec6987642137377"
  }
 }

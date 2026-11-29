@@ -1,0 +1,695 @@
+{
+ "slug": "participacion_29n",
+ "title": "A las seis ya había votado el 68 %",
+ "series_tag": "ACABA DE PASAR",
+ "accent": "red",
+ "estilo": "viva",
+ "icon_accent": {
+  "blue": "gray",
+  "red": "yellow"
+ },
+ "handle": "@pizarrapublica",
+ "voice": {
+  "engine": "edge",
+  "voice_id": "es-ES-AlvaroNeural"
+ },
+ "music_volume": 0.2,
+ "scribble_volume": 0.0,
+ "end_hold": 0.9,
+ "sources": [
+  "Ministerio del Interior, avance de participación de las 18:00 del 29/11/2026 (sin voto por correo), publicado por El Debate (29/11, 18:06) y OKDiario (directo 29/11)",
+  "2023: participación a las 18:00, 53,12 %; final, 70,40 %"
+ ],
+ "caption": "🗳️ A las 18:00 ya había votado el 68 % · En 2023, el 53 %\n📈 Casi 15 puntos más: más de 18,5 millones de personas\n✉️ Y sin contar el voto por correo\n🗺️ Madrid, la que más (72,7 %) · Ceuta y Melilla, +20 puntos\n🏁 En 2023 se cerró con el 70,4 %… ¿récord hoy?\n💬 ¿Has votado? Te leo 👇\n🔔 Sigue a Piz: esta noche, los resultados · 📚 Fuentes en comentarios",
+ "pinned_comment": "📚 Fuente: avance de participación del Ministerio del Interior a las 18:00 (sin voto por correo), vía El Debate y OKDiario 29/11. 2023: 53,12 % a las 18:00 y 70,40 % final. ¿Ves un error? Dínoslo.",
+ "hashtags": [
+  "#29N",
+  "#EleccionesGenerales",
+  "#Participación",
+  "#YoVoto",
+  "#España",
+  "#pizarrapublica"
+ ],
+ "scenes": [
+  {
+   "id": "gancho",
+   "fondo": "colegio",
+   "animo": "tension",
+   "footnote": "Interior, avance 18:00 (sin voto por correo) · El Debate 29/11",
+   "lines": [
+    {
+     "text": "A las seis de la tarde ya había votado el 68 % de España.",
+     "tono": "energia"
+    },
+    {
+     "text": "En 2023, a esa misma hora, solo el 53.",
+     "tono": "remate",
+     "pausa": 0.15
+    }
+   ],
+   "camara": [
+    {
+     "at": 0,
+     "plano": "medio",
+     "sobre": "piz",
+     "dur": 0,
+     "aire": 220
+    },
+    {
+     "at": "@68",
+     "plano": "general",
+     "sobre": [
+      540,
+      900
+     ],
+     "dur": 0.4,
+     "zoom": 1.06
+    },
+    {
+     "at": "@2023",
+     "plano": "general",
+     "sobre": [
+      540,
+      950
+     ],
+     "dur": 0.5
+    },
+    {
+     "at": "@53",
+     "plano": "general",
+     "sobre": [
+      540,
+      900
+     ],
+     "dur": 0.4,
+     "zoom": 1.1
+    }
+   ],
+   "elements": [
+    {
+     "type": "objeto",
+     "objeto": "mesa_electoral",
+     "x": 760,
+     "y": 1340,
+     "scale": 0.75,
+     "at": 0,
+     "props": {
+      "texto": "MESA 1"
+     },
+     "acciones": [],
+     "entra": "nada"
+    },
+    {
+     "type": "objeto",
+     "objeto": "urna",
+     "x": 760,
+     "y": 1020,
+     "scale": 0.55,
+     "at": 0,
+     "props": {
+      "llena": 0.8,
+      "texto": "CONGRESO"
+     },
+     "acciones": [],
+     "id": "urna",
+     "entra": "nada"
+    },
+    {
+     "type": "personaje",
+     "quien": "piz",
+     "x": 300,
+     "y": 1340,
+     "scale": 0.62,
+     "at": 0,
+     "cara": "ilusionado",
+     "acciones": [
+      {
+       "at": "@seis",
+       "pose": "senala",
+       "mira": "der"
+      },
+      {
+       "at": "@68",
+       "take": true,
+       "cara": "sorpresa",
+       "mira": "camara"
+      },
+      {
+       "at": "@2023",
+       "pose": "piensa",
+       "cara": "esceptica"
+      },
+      {
+       "at": "@53",
+       "cara": "susto",
+       "pose": "cabeza"
+      }
+     ],
+     "entra": "nada",
+     "id": "piz"
+    },
+    {
+     "type": "objeto",
+     "objeto": "contador",
+     "x": 540,
+     "y": 520,
+     "scale": 1.0,
+     "at": "@votado",
+     "props": {
+      "valor": 68,
+      "sufijo": " %",
+      "ancho": 640
+     },
+     "acciones": [],
+     "hud": true,
+     "entra": "cae",
+     "sfx": "kaching",
+     "dibujo": 1.2,
+     "out": "@2023"
+    },
+    {
+     "type": "rotulo",
+     "text": "2023: 53 %",
+     "x": 540,
+     "y": 520,
+     "size": 110,
+     "color": "rojo",
+     "at": "@53",
+     "golpe": true,
+     "hud": true
+    },
+    {
+     "type": "efecto",
+     "efecto": "lluvia",
+     "objeto": "papeleta",
+     "n": 6,
+     "x0": 640,
+     "x1": 880,
+     "at": "@España",
+     "vida": 1.4
+    }
+   ]
+  },
+  {
+   "id": "diferencia",
+   "fondo": {
+    "tipo": "plano",
+    "color": [
+     28,
+     52,
+     110
+    ]
+   },
+   "animo": "curioso",
+   "trans": "barrido",
+   "footnote": "Interior, avance 18:00 (sin voto por correo) · El Debate 29/11",
+   "lines": [
+    {
+     "text": "Casi quince puntos más. Más de dieciocho millones y medio de personas.",
+     "tono": "sorpresa"
+    },
+    {
+     "text": "Y eso sin contar el voto por correo.",
+     "tono": "remate",
+     "pausa": 0.15
+    }
+   ],
+   "camara": [
+    {
+     "at": 0,
+     "plano": "general",
+     "sobre": [
+      540,
+      960
+     ],
+     "dur": 0
+    },
+    {
+     "at": "@millones",
+     "plano": "general",
+     "sobre": [
+      540,
+      900
+     ],
+     "dur": 0.5,
+     "zoom": 1.06
+    }
+   ],
+   "elements": [
+    {
+     "type": "objeto",
+     "objeto": "barras",
+     "x": 540,
+     "y": 820,
+     "scale": 1.0,
+     "at": 0,
+     "props": {
+      "sufijo": " %",
+      "decimales": 0,
+      "tope": 80,
+      "barras": [
+       {
+        "texto": "2023",
+        "valor": 53,
+        "color": "rojo"
+       },
+       {
+        "texto": "HOY",
+        "valor": 68,
+        "color": "verde"
+       }
+      ]
+     },
+     "acciones": [],
+     "hud": true,
+     "entra": "nada",
+     "dibujo": 1.4,
+     "out": "@millones"
+    },
+    {
+     "type": "rotulo",
+     "text": "+15 PUNTOS",
+     "x": 540,
+     "y": 420,
+     "size": 110,
+     "color": "amarillo",
+     "at": "@puntos",
+     "golpe": true,
+     "hud": true
+    },
+    {
+     "type": "objeto",
+     "objeto": "contador",
+     "x": 540,
+     "y": 760,
+     "scale": 0.95,
+     "at": "@millones",
+     "props": {
+      "valor": 18.6,
+      "decimales": 1,
+      "sufijo": " MILLONES",
+      "ancho": 900
+     },
+     "acciones": [],
+     "hud": true,
+     "entra": "pop",
+     "sfx": "kaching",
+     "dibujo": 1.2
+    },
+    {
+     "type": "objeto",
+     "objeto": "sello",
+     "x": 540,
+     "y": 1150,
+     "scale": 1.0,
+     "at": "@correo",
+     "props": {
+      "texto": "SIN VOTO POR CORREO",
+      "color": "naranja"
+     },
+     "acciones": [],
+     "hud": true,
+     "entra": "pop",
+     "sfx": "golpe"
+    }
+   ]
+  },
+  {
+   "id": "mapa",
+   "fondo": "mar_mapa",
+   "limites": [
+    -6000,
+    -6000,
+    7000,
+    7000
+   ],
+   "animo": "curioso",
+   "trans": "papel",
+   "footnote": "Interior, avance 18:00 por comunidades · OKDiario 29/11",
+   "lines": [
+    {
+     "text": "Madrid, la que más: 72,7 %.",
+     "tono": "normal"
+    },
+    {
+     "text": "Y donde más ha subido: Ceuta y Melilla, más de veinte puntos.",
+     "tono": "sorpresa",
+     "pausa": 0.15
+    }
+   ],
+   "camara": [
+    {
+     "at": 0,
+     "plano": "general",
+     "sobre": [
+      551.3,
+      731.2
+     ],
+     "dur": 0,
+     "zoom": 1.0
+    },
+    {
+     "at": "@Madrid",
+     "plano": "general",
+     "sobre": [
+      551.3,
+      731.2
+     ],
+     "dur": 0.8,
+     "zoom": 2.2
+    },
+    {
+     "at": "@subido",
+     "plano": "general",
+     "sobre": [
+      506.0,
+      982.8
+     ],
+     "dur": 0.8,
+     "zoom": 1.6
+    },
+    {
+     "at": "@veinte",
+     "plano": "general",
+     "sobre": [
+      523.0,
+      1042.0
+     ],
+     "dur": 0.7,
+     "zoom": 2.6
+    }
+   ],
+   "elements": [
+    {
+     "type": "objeto",
+     "objeto": "mapa",
+     "x": 540,
+     "y": 820,
+     "scale": 1.0,
+     "at": 0,
+     "props": {
+      "region": "espana",
+      "orden": [
+       "Madrid"
+      ]
+     },
+     "acciones": [
+      {
+       "at": "@Madrid",
+       "props": {
+        "resalta": [
+         "Madrid"
+        ]
+       },
+       "sfx": "pop"
+      },
+      {
+       "at": "@Ceuta",
+       "props": {
+        "resalta": [
+         "Madrid",
+         "Ceuta",
+         "Melilla"
+        ]
+       },
+       "sfx": "pop"
+      }
+     ],
+     "id": "mapa",
+     "entra": "nada",
+     "dibujo": 1.2
+    },
+    {
+     "type": "rotulo",
+     "text": "MADRID 72,7 %",
+     "x": 540,
+     "y": 430,
+     "size": 100,
+     "color": "amarillo",
+     "at": "@72,7",
+     "golpe": true,
+     "out": "@Ceuta",
+     "hud": true
+    },
+    {
+     "type": "rotulo",
+     "text": "CEUTA Y MELILLA: +20",
+     "x": 540,
+     "y": 430,
+     "size": 92,
+     "color": "rojo",
+     "at": "@Ceuta",
+     "golpe": true,
+     "hud": true
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "fondo": "colegio",
+   "animo": "tension",
+   "musica": "corte",
+   "trans": "corte",
+   "footnote": "Interior, avance 18:00 (sin voto por correo) · El Debate 29/11",
+   "lines": [
+    {
+     "text": "En 2023, al cerrar, la participación fue del 70,4 %.",
+     "tono": "normal"
+    },
+    {
+     "text": "Hoy, a las seis, ya estábamos casi ahí. Y quedaban dos horas.",
+     "tono": "remate",
+     "pausa": 0.15
+    }
+   ],
+   "camara": [
+    {
+     "at": 0,
+     "plano": "general",
+     "sobre": [
+      540,
+      1000
+     ],
+     "dur": 0
+    },
+    {
+     "at": "@ahí",
+     "plano": "general",
+     "sobre": [
+      540,
+      900
+     ],
+     "dur": 0.5,
+     "zoom": 1.06
+    },
+    {
+     "at": "@horas",
+     "plano": "medio",
+     "sobre": "piz",
+     "dur": 0.4,
+     "aire": 260
+    }
+   ],
+   "elements": [
+    {
+     "type": "objeto",
+     "objeto": "etiqueta",
+     "x": 540,
+     "y": 480,
+     "scale": 0.85,
+     "at": "@cerrar",
+     "props": {
+      "texto": "2023 FINAL: 70,4 %",
+      "color": "blanco"
+     },
+     "acciones": [],
+     "entra": "pop",
+     "sfx": "kaching",
+     "hud": true
+    },
+    {
+     "type": "objeto",
+     "objeto": "etiqueta",
+     "x": 540,
+     "y": 640,
+     "scale": 0.85,
+     "at": "@seis",
+     "props": {
+      "texto": "HOY 18:00: 68 %",
+      "color": "verde"
+     },
+     "acciones": [],
+     "entra": "pop",
+     "sfx": "kaching",
+     "hud": true
+    },
+    {
+     "type": "objeto",
+     "objeto": "reloj",
+     "x": 820,
+     "y": 900,
+     "scale": 0.8,
+     "at": "@quedaban",
+     "props": {
+      "velocidad": 6
+     },
+     "acciones": [],
+     "entra": "pop",
+     "sfx": "pop"
+    },
+    {
+     "type": "personaje",
+     "quien": "piz",
+     "x": 320,
+     "y": 1340,
+     "scale": 0.6,
+     "at": 0,
+     "cara": "pensativo",
+     "acciones": [
+      {
+       "at": "@2023",
+       "pose": "piensa"
+      },
+      {
+       "at": "@casi",
+       "cara": "sorpresa",
+       "take": true
+      },
+      {
+       "at": "@horas",
+       "pose": "senala",
+       "cara": "ilusionado",
+       "mira": "camara"
+      }
+     ],
+     "entra": "nada",
+     "id": "piz"
+    },
+    {
+     "type": "rotulo",
+     "text": "¿RÉCORD?",
+     "x": 540,
+     "y": 1180,
+     "size": 120,
+     "color": "amarillo",
+     "at": "@horas",
+     "golpe": true,
+     "hud": true
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "fondo": "calle",
+   "animo": "final",
+   "trans": "iris",
+   "footnote": "Primeros datos oficiales, hacia las 21:00",
+   "lines": [
+    {
+     "text": "Los colegios ya han cerrado. ¿Has votado? Dímelo en comentarios."
+    },
+    {
+     "text": "Y sigue a Piz: esta noche, los resultados.",
+     "tono": "energia",
+     "pausa": 0.15
+    }
+   ],
+   "camara": [
+    {
+     "at": 0,
+     "plano": "general",
+     "sobre": [
+      540,
+      1000
+     ],
+     "dur": 0
+    },
+    {
+     "at": "@sigue",
+     "plano": "medio",
+     "sobre": "piz",
+     "dur": 0.5,
+     "aire": 300
+    }
+   ],
+   "elements": [
+    {
+     "type": "personaje",
+     "quien": "piz",
+     "x": 540,
+     "y": 1500,
+     "scale": 0.6,
+     "at": 0,
+     "cara": "ilusionado",
+     "acciones": [
+      {
+       "at": "@votado",
+       "pose": "piensa",
+       "mira": "camara"
+      },
+      {
+       "at": "@comentarios",
+       "cara": "riendo",
+       "pose": "senala"
+      },
+      {
+       "at": "@sigue",
+       "pose": "saluda",
+       "cara": "riendo"
+      }
+     ],
+     "entra": "abajo",
+     "id": "piz"
+    },
+    {
+     "type": "rotulo",
+     "text": "¿HAS VOTADO?",
+     "x": 540,
+     "y": 420,
+     "size": 120,
+     "color": "amarillo",
+     "at": "@votado",
+     "golpe": true,
+     "out": "@sigue-0.2",
+     "hud": true
+    },
+    {
+     "type": "rotulo",
+     "text": "SIGUE A PIZ",
+     "x": 540,
+     "y": 420,
+     "size": 110,
+     "color": "amarillo",
+     "at": "@sigue",
+     "fx": [
+      {
+       "at": "@resultados",
+       "do": "latir"
+      }
+     ],
+     "hud": true
+    },
+    {
+     "type": "objeto",
+     "objeto": "papeleta",
+     "x": 820,
+     "y": 760,
+     "scale": 0.7,
+     "at": "@resultados",
+     "props": {},
+     "acciones": [],
+     "hud": true,
+     "entra": "cae",
+     "sfx": "papel"
+    }
+   ]
+  }
+ ],
+ "banda": true,
+ "sfx_volume": 1.0,
+ "portada": {
+  "t": 3.0,
+  "titulo": "68 % a las 18:00",
+  "capitulo": null
+ }
+}

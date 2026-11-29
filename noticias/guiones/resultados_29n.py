@@ -24,7 +24,7 @@ def guion(d):
               {"text": "PP, Vox y UPN suman la mayoría absoluta… por un solo escaño.", "tono": "energia"}]
         cartel = "NI UNO DE MARGEN"
     elif der > 176:
-        gancho, sub2 = str(der), f"Mayoría absoluta con {der - 176} de margen"
+        gancho, sub2 = str(der), "Sánchez pierde el Gobierno"
         l1 = [{"text": "Con los resultados prácticamente cerrados de las elecciones de hoy, ya podemos saber que Sánchez pierde el Gobierno.", "tono": "energia"},
               {"text": f"PP, Vox y UPN suman {der} escaños. Mayoría absoluta.", "tono": "remate"}]
         cartel = "MAYORÍA ABSOLUTA"

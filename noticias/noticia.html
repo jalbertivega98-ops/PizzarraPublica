@@ -1,0 +1,239 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:Inter;src:url(fonts/Inter.ttf);font-weight:100 900}
+@font-face{font-family:Archivo;src:url(fonts/ArchivoBlack-Regular.ttf)}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<span style="font-family:Anton">.</span><span style="font-family:Inter;font-weight:800">.</span><span style="font-family:Archivo">.</span>
+<script>
+// Motor NOTICIAS: draw(t) pinta el fotograma del instante t (s). Todo es determinista.
+const W = 1080, H = 1920, cv = document.getElementById('c'), X = cv.getContext('2d');
+let TL = null, GEO = null;
+const AMA = '#FFD400', ROJO = '#FF2D3D', BL = '#FFFFFF';
+const PART = { PP: '#1D84CE', PSOE: '#E1261C', VOX: '#5AC035', SUMAR: '#E5007D', 'FRENTE AMPLIO': '#E5007D', OTROS: '#9AA3AE' };
+const col = c => PART[c] || c || AMA;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);           // ease out
+const eb = x => { x = clamp(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }; // back
+const rnd = s => { const x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); };
+const fmt = (v, d = 0) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+// grano precalculado
+const grano = document.createElement('canvas'); grano.width = 540; grano.height = 960;
+{ const g = grano.getContext('2d'), im = g.createImageData(540, 960);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 22; }
+  g.putImageData(im, 0, 0); }
+
+function texto(s, x, y, size, color = BL, { font = 'Anton', align = 'center', stroke = 0, base = 'middle', maxW = 0, shadow = true } = {}) {
+  X.font = `${font === 'Inter' ? '800 ' : ''}${size}px ${font}`;
+  if (maxW) { let w = X.measureText(s).width; if (w > maxW) { size *= maxW / w; X.font = `${font === 'Inter' ? '800 ' : ''}${size}px ${font}`; } }
+  X.textAlign = align; X.textBaseline = base;
+  if (shadow) { X.shadowColor = 'rgba(0,0,0,.55)'; X.shadowBlur = 24; X.shadowOffsetY = 8; }
+  if (stroke) { X.lineJoin = 'round'; X.lineWidth = stroke; X.strokeStyle = '#000'; X.strokeText(s, x, y); }
+  X.fillStyle = color; X.fillText(s, x, y);
+  X.shadowColor = 'transparent'; X.shadowBlur = 0; X.shadowOffsetY = 0;
+  return size;
+}
+function caja(x, y, w, h, r, fill) { X.beginPath(); X.roundRect(x, y, w, h, r); X.fillStyle = fill; X.fill(); }
+
+function fondo(t, e) {
+  const g = X.createLinearGradient(0, 0, 0, H);
+  const tinte = e && e.fondo ? e.fondo : '#0B1630';
+  g.addColorStop(0, tinte); g.addColorStop(.55, '#070B16'); g.addColorStop(1, '#020306');
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+  // haces de luz diagonales que se mueven
+  X.save(); X.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 4; i++) {
+    const x = ((t * 60 + i * 380) % 1800) - 400;
+    const gr = X.createLinearGradient(x, 0, x + 260, 0);
+    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(120,160,255,0.05)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    X.fillStyle = gr; X.save(); X.translate(0, 0); X.transform(1, 0, -0.45, 1, 0, 0); X.fillRect(x, 0, 260, H); X.restore();
+  }
+  X.restore();
+  // rejilla sutil de "plató"
+  X.strokeStyle = 'rgba(255,255,255,0.035)'; X.lineWidth = 2;
+  for (let y = 0; y < H; y += 80) { X.beginPath(); X.moveTo(0, y + (t * 20) % 80); X.lineTo(W, y + (t * 20) % 80); X.stroke(); }
+}
+
+function cabecera(t) {
+  // barra de progreso
+  X.fillStyle = 'rgba(255,255,255,.18)'; X.fillRect(0, 0, W, 10);
+  X.fillStyle = AMA; X.fillRect(0, 0, W * clamp(t / TL.dur), 10);
+  // píldora ÚLTIMA HORA
+  const lab = TL.etiqueta || 'ÚLTIMA HORA';
+  X.font = '800 40px Inter'; const w = X.measureText(lab).width + 96;
+  caja(56, 120, w, 74, 14, ROJO);
+  const on = Math.sin(t * 7) > -0.2;
+  X.beginPath(); X.arc(96, 157, 12, 0, 7); X.fillStyle = on ? BL : 'rgba(255,255,255,.35)'; X.fill();
+  texto(lab, 124, 159, 40, BL, { font: 'Inter', align: 'left', shadow: false });
+  if (TL.antetitulo) texto(TL.antetitulo, W - 56, 159, 38, 'rgba(255,255,255,.85)', { font: 'Inter', align: 'right', shadow: false });
+}
+
+function pie(e) {
+  if (e && e.fuente) texto('Fuente: ' + e.fuente, W / 2, 1790, 26, 'rgba(255,255,255,.6)', { font: 'Inter', shadow: false, maxW: 980 });
+  texto(TL.handle || '@pizarrapublica', W / 2, 1840, 30, 'rgba(255,255,255,.75)', { font: 'Inter', shadow: false });
+}
+
+// ---------- subtítulos palabra a palabra (grupos de hasta 3 palabras) ----------
+let GRUPOS = [];
+function prepGrupos() {
+  GRUPOS = []; let g = [];
+  TL.palabras.forEach((w, i) => {
+    g.push(w);
+    const fin = /[.,;:?!…]$/.test(w.w) || g.length >= 3 || i === TL.palabras.length - 1 || TL.palabras[i + 1].e !== w.e;
+    if (fin) { GRUPOS.push(g); g = []; }
+  });
+}
+function subtitulos(t) {
+  const gi = GRUPOS.findIndex((g, i) => t >= g[0].t0 - 0.05 && (i === GRUPOS.length - 1 || t < GRUPOS[i + 1][0].t0 - 0.05));
+  if (gi < 0) return;
+  const g = GRUPOS[gi]; if (t > g[g.length - 1].t1 + 0.6) return;
+  const y = 1500, size = 96;
+  X.font = `${size}px Anton`;
+  const pal = g.map(w => w.w.toUpperCase().replace(/[«»"]/g, ''));
+  const sp = 26, ws = pal.map(p => X.measureText(p).width);
+  let total = ws.reduce((a, b) => a + b, 0) + sp * (pal.length - 1), k = Math.min(1, 980 / total);
+  let x = W / 2 - total * k / 2;
+  const ap = eb((t - g[0].t0 + 0.05) / 0.18);
+  pal.forEach((p, i) => {
+    const w = g[i], activa = t >= w.t0 - 0.03 && t < (g[i + 1] ? g[i + 1].t0 - 0.03 : w.t1 + 0.6);
+    const s = (activa ? 1.12 : 1) * k * (0.6 + 0.4 * ap);
+    const cx = x + ws[i] * k / 2;
+    X.save(); X.translate(cx, y); X.scale(s, s);
+    texto(p, 0, 0, size, activa ? AMA : BL, { stroke: 16 });
+    X.restore();
+    x += (ws[i] + sp) * k;
+  });
+}
+
+// ---------- escenas ----------
+const ESC = {
+  titular(e, u, t) {
+    const z = eb(u / 0.28), sh = u < 0.35 ? (rnd(t * 99) - .5) * 18 * (1 - u / 0.35) : 0;
+    X.save(); X.translate(W / 2 + sh, 760); X.scale(2.4 - 1.4 * z, 2.4 - 1.4 * z); X.globalAlpha = clamp(u / 0.12);
+    texto(e.texto, 0, 0, e.tam || 330, col(e.color), { stroke: 0, maxW: 1000 });
+    X.restore(); X.globalAlpha = 1;
+    if (e.sub) { const a = eo((u - 0.3) / 0.3); X.globalAlpha = a;
+      const lines = e.sub.split('\n');
+      lines.forEach((l, i) => { X.font = '800 58px Inter'; const w = Math.min(980, X.measureText(l).width + 60);
+        caja(W / 2 - w / 2, 1000 + i * 92 + (1 - a) * 40, w, 80, 12, i ? 'rgba(255,255,255,.12)' : BL);
+        texto(l, W / 2, 1042 + i * 92 + (1 - a) * 40, 52, i ? BL : '#0A0F1E', { font: 'Inter', shadow: false, maxW: 940 }); });
+      X.globalAlpha = 1; }
+    if (e.segundo_t != null && e.texto2) { const v = eb((e._t - e.segundo_t) / 0.25); if (v > 0) {
+      X.save(); X.translate(W / 2, 470); X.rotate(-0.05); X.scale(v, v);
+      X.font = '76px Anton'; const w = X.measureText(e.texto2).width + 70; caja(-w / 2, -60, w, 120, 14, ROJO);
+      texto(e.texto2, 0, 4, 76, BL, { shadow: false }); X.restore(); } }
+  },
+  contador(e, u, t) {
+    const v = e.valor * eo(u / 0.9), d = e.decimales || 0;
+    const z = eb(u / 0.25);
+    X.save(); X.translate(W / 2, 720); X.scale(0.5 + 0.5 * z, 0.5 + 0.5 * z);
+    texto(fmt(v, d) + (e.sufijo || ''), 0, 0, e.tam || 300, col(e.color), { maxW: 1000 });
+    X.restore();
+    if (e.label) { const a = eo((u - .2) / .3); X.globalAlpha = a; texto(e.label, W / 2, 960 + (1 - a) * 30, 64, BL, { font: 'Inter', maxW: 960 }); X.globalAlpha = 1; }
+    if (e.nota) { const a = eo((u - .5) / .3); X.globalAlpha = a; X.font = '800 44px Inter'; const w = X.measureText(e.nota).width + 60;
+      caja(W / 2 - w / 2, 1050, w, 76, 38, 'rgba(255,212,0,.15)'); texto(e.nota, W / 2, 1090, 44, AMA, { font: 'Inter', shadow: false, maxW: 940 }); X.globalAlpha = 1; }
+  },
+  versus(e, u, t) {
+    const items = [e.a, e.b], max = e.max || Math.max(e.a.valor, e.b.valor) * 1.1, base = 1110, alto = 560;
+    items.forEach((it, i) => {
+      const x = 300 + i * 480, d = i * 0.35, p = eo((u - d) / 0.7), h = alto * it.valor / max * p;
+      const g = X.createLinearGradient(0, base - h, 0, base); g.addColorStop(0, col(it.color)); g.addColorStop(1, 'rgba(0,0,0,.2)');
+      caja(x - 150, base - h, 300, h, 18, g);
+      if (p > .05) texto(fmt(it.valor * p, it.decimales || 0) + (e.sufijo || ''), x, base - h - 70, 120, BL, { stroke: 10 });
+      texto(it.label, x, base + 60, 56, 'rgba(255,255,255,.85)', { font: 'Inter', maxW: 420 });
+    });
+    if (e.titulo) texto(e.titulo, W / 2, 360, 70, AMA, { maxW: 980 });
+    if (e.diferencia && u > 1.2) { const v = eb((u - 1.2) / .3); X.save(); X.translate(W / 2, 1290); X.scale(v, v); X.rotate(-0.04);
+      X.font = '90px Anton'; const w = X.measureText(e.diferencia).width + 60; caja(-w / 2, -66, w, 132, 16, ROJO); texto(e.diferencia, 0, 4, 90, BL, { shadow: false }); X.restore(); }
+  },
+  barras(e, u, t) {
+    const its = e.items, max = e.max || Math.max(...its.map(i => i.valor)), y0 = 520, paso = Math.min(170, 700 / its.length);
+    if (e.titulo) texto(e.titulo, W / 2, 380, 72, AMA, { maxW: 980 });
+    its.forEach((it, i) => {
+      const p = eo((u - i * 0.18) / 0.6), y = y0 + i * paso, w = 760 * it.valor / max * p;
+      X.globalAlpha = clamp(p * 3);
+      texto(it.label, 70, y, 46, BL, { font: 'Inter', align: 'left' });
+      caja(70, y + 34, Math.max(8, w), 70, 12, col(it.color));
+      texto(fmt(it.valor * p, it.decimales || 0) + (e.sufijo || ''), 70 + w + 20, y + 72, 72, BL, { align: 'left', stroke: 8 });
+      X.globalAlpha = 1;
+    });
+  },
+  hemiciclo(e, u, t) {
+    // 350 escaños en filas concéntricas
+    const total = e.total || 350, filas = 11, cx = W / 2, cy = 1090, r0 = 200, r1 = 470;
+    const pts = []; const rs = [...Array(filas)].map((_, i) => r0 + (r1 - r0) * i / (filas - 1));
+    const L = rs.reduce((a, r) => a + r, 0);
+    rs.forEach(r => { const n = Math.round(total * r / L); for (let k = 0; k < n; k++) { const a = Math.PI - Math.PI * (k + .5) / n; pts.push({ x: cx + r * Math.cos(a), y: cy - r * Math.sin(a), a }); } });
+    pts.sort((p, q) => q.a - p.a);
+    const colores = []; (e.partidos || []).forEach(p => { for (let k = 0; k < p.escanos; k++) colores.push(col(p.color || p.label)); });
+    const n = Math.floor(pts.length * eo(u / 1.4));
+    pts.forEach((p, i) => { X.beginPath(); X.arc(p.x, p.y, 13, 0, 7); X.fillStyle = i < n ? (colores[i] || 'rgba(255,255,255,.18)') : 'rgba(255,255,255,.08)'; X.fill(); });
+    // línea de mayoría
+    X.setLineDash([16, 12]); X.strokeStyle = BL; X.lineWidth = 4; X.beginPath(); X.moveTo(cx, cy - r1 - 40); X.lineTo(cx, cy + 10); X.stroke(); X.setLineDash([]);
+    texto((e.mayoria || 176) + ' = MAYORÍA', cx, cy - r1 - 80, 46, BL, { font: 'Inter' });
+    (e.partidos || []).forEach((p, i) => { const a = eo((u - .6 - i * .15) / .3); X.globalAlpha = a;
+      const np = e.partidos.length, x = W / 2 + (i - (np - 1) / 2) * 200, y = 1190;
+      caja(x - 90, y, 180, 96, 14, col(p.color || p.label)); texto(String(p.escanos), x, y + 42, 64, BL, { shadow: false });
+      texto(p.label, x, y + 124, 30, BL, { font: 'Inter', shadow: false, maxW: 190 }); X.globalAlpha = 1; });
+    if (e.titulo) texto(e.titulo, W / 2, 380, 72, AMA, { maxW: 980 });
+  },
+  mapa(e, u, t) {
+    if (!GEO) return;
+    const K = 92 * (e.zoom || 1), kx = K * Math.cos(40 * Math.PI / 180), c = e.centro || [-3.9, 39.2], ox = W / 2, oy = 860;
+    const P = ([lon, lat]) => [ox + (lon - c[0]) * kx, oy - (lat - c[1]) * K];
+    const res = e.resalta || [];
+    GEO.rasgos.forEach(f => {
+      const on = res.includes(f.id), d = res.indexOf(f.id);
+      const lit = on ? eo((u - 0.3 - d * 0.25) / 0.35) : 0;
+      f.polys.forEach(pl => { X.beginPath(); pl.forEach((q, i) => { const [x, y] = P(q); i ? X.lineTo(x, y) : X.moveTo(x, y); }); X.closePath();
+        X.fillStyle = f.espana ? (lit ? `rgba(255,212,0,${0.25 + 0.75 * lit})` : 'rgba(255,255,255,.14)') : 'rgba(255,255,255,.04)';
+        X.fill(); X.strokeStyle = f.espana ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.08)'; X.lineWidth = 2; X.stroke(); });
+    });
+    (e.etiquetas || []).forEach((l, i) => { const a = eb((u - 0.4 - i * 0.25) / 0.3); if (a <= 0) return; const [x, y] = P(l.pos);
+      X.save(); X.translate(x, y - 60); X.scale(a, a); X.font = '64px Anton'; const w = X.measureText(l.texto).width + 40;
+      caja(-w / 2, -50, w, 96, 12, '#000'); texto(l.texto, 0, 2, 64, AMA, { shadow: false }); X.restore(); });
+    if (e.titulo) texto(e.titulo, W / 2, 380, 72, AMA, { maxW: 980 });
+  },
+  lista(e, u, t) {
+    if (e.titulo) texto(e.titulo, W / 2, 380, 72, AMA, { maxW: 980 });
+    e.items.forEach((it, i) => { const a = eb((u - i * 0.3) / 0.3); if (a <= 0) return; const y = 520 + i * 160;
+      X.save(); X.translate((1 - a) * -300, 0); X.globalAlpha = clamp(a);
+      caja(70, y, 940, 130, 18, 'rgba(255,255,255,.1)'); caja(70, y, 14, 130, 7, col(it.color));
+      texto(it.texto, 120, y + 66, 56, BL, { font: 'Inter', align: 'left', maxW: 860 }); X.restore(); X.globalAlpha = 1; });
+  },
+  cierre(e, u, t) {
+    const a = eb(u / 0.3);
+    X.save(); X.translate(W / 2, 700); X.scale(a, a); texto(e.pregunta || '¿TÚ QUÉ OPINAS?', 0, 0, 130, AMA, { maxW: 980 }); X.restore();
+    const b = eo((u - 0.5) / 0.3); X.globalAlpha = b;
+    caja(W / 2 - 330, 900, 660, 120, 60, ROJO); texto(e.cta || 'SÍGUEME PARA MÁS', W / 2, 962, 58, BL, { shadow: false, maxW: 600 });
+    X.globalAlpha = 1;
+  },
+};
+
+function draw(t) {
+  const e = TL.escenas.find(s => t >= s.t0 && t < s.t1) || TL.escenas[TL.escenas.length - 1];
+  const u = t - e.t0; e._t = t;
+  fondo(t, e);
+  // puñetazo de cámara al entrar en la escena + temblor en el golpe
+  X.save();
+  const z = 1 + 0.06 * (1 - eo(u / 0.35)) + 0.012 * Math.sin(t * 1.3);
+  let sh = 0; const gt = e.golpe_t; if (gt != null && t >= gt && t < gt + 0.25) sh = (rnd(t * 77) - .5) * 26 * (1 - (t - gt) / 0.25);
+  X.translate(W / 2 + sh, 900); X.scale(z, z); X.translate(-W / 2, -900);
+  (ESC[e.tipo] || ESC.titular)(e, u, t);
+  X.restore();
+  cabecera(t); subtitulos(t); pie(e);
+  // flash de transición
+  if (u < 0.09 && e.i > 0) { X.fillStyle = `rgba(255,255,255,${0.55 * (1 - u / 0.09)})`; X.fillRect(0, 0, W, H); }
+  // viñeta + grano
+  const v = X.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)');
+  X.fillStyle = v; X.fillRect(0, 0, W, H);
+  X.drawImage(grano, (Math.floor(t * 24) * 97) % 300 - 300, 0, W + 600, H);
+}
+window.setup = (tl, geo) => { TL = tl; GEO = geo; prepGrupos(); return { dur: TL.dur }; };
+window.draw = draw;
+</script></body></html>

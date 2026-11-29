@@ -10,8 +10,8 @@
  },
  "handle": "@pizarrapublica",
  "voice": {
-  "engine": "edge",
-  "voice_id": "es-ES-AlvaroNeural"
+  "engine": "elevenlabs",
+  "voice_id": "Iohr8NC0THLcVZXLaHlP"
  },
  "music_volume": 0.2,
  "scribble_volume": 0.0,

@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PIPE = os.path.join(HERE, "..", "pipeline")
 CACHE = os.path.join(PIPE, "voces_elevenlabs")
 MODEL = "eleven_multilingual_v2"
-VOZ = "Iohr8NC0THLcVZXLaHlP"  # «Pizarra Pública», la de los vídeos más virales de la cuenta
+VOZ = "gpMzl7dbkfC9dIxAqQZT"  # Mateo (News & Digital Stories), elegida por joel el 29/11 con tono «hype»
 SR = 44100
 GAP_LINEA, GAP_ESCENA, COLA = 0.10, 0.22, 1.2
 
@@ -30,9 +30,16 @@ def key(voice, model, text, tono):
     return hashlib.sha1(f"{voice}|{model}|{text}|viva:{tono}".encode()).hexdigest()[:16]
 
 
+HYPE = None  # si el guion trae "hype": true, todas las frases usan el tono hype (remate → hype_remate)
+
+
 def lineas(esc):
     ls = esc.get("lineas") or [esc["linea"]]
-    return [l if isinstance(l, dict) else {"text": l} for l in ls]
+    ls = [dict(l) if isinstance(l, dict) else {"text": l} for l in ls]
+    if HYPE:
+        for l in ls:
+            l["tono"] = "hype_remate" if l.get("tono") == "remate" else "hype"
+    return ls
 
 
 def storyboard(g):
@@ -188,6 +195,7 @@ def linea_tiempo(g, out_dir):
 if __name__ == "__main__":
     modo, guion = sys.argv[1], sys.argv[2]
     g = json.load(open(guion, encoding="utf-8"))
+    HYPE = g.get("hype")
     if modo == "storyboard":
         storyboard(g)
     else:

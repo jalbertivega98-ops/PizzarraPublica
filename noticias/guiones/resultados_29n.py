@@ -62,7 +62,7 @@ def guion(d):
                      {"text": "Y sígueme: el recuento no ha terminado.", "tono": "normal"}]),
     ]
     return dict(slug="resultados_29n", titulo="PP + Vox: " + gancho, etiqueta="EN DIRECTO", antetitulo=f"{d['escrutado']} % ESCRUTADO",
-                escenas=esc, portada_t=1.6, musica=0.55)
+                escenas=esc, portada_t=1.6, musica=0.55, hype=True, voz="gpMzl7dbkfC9dIxAqQZT")
 
 
 if __name__ == "__main__":

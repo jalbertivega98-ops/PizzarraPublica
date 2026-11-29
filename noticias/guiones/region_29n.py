@@ -45,7 +45,7 @@ def guion(r, d):
              lineas=[{"text": f"¿Te esperabas este resultado en {d['nombre']}? Te leo en comentarios.", "tono": "energia"}]),
     ]
     return dict(slug=f"resultados_{r}", titulo=f"29N en {d['nombre']}", etiqueta="RESULTADOS", antetitulo=f"{d['escrutado']} % ESCRUTADO",
-                escenas=esc, portada_t=1.6, musica=0.55)
+                escenas=esc, portada_t=1.6, musica=0.55, hype=True, voz="gpMzl7dbkfC9dIxAqQZT")
 
 
 if __name__ == "__main__":

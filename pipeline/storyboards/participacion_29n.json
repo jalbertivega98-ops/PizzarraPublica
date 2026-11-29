@@ -195,9 +195,9 @@
    "fondo": {
     "tipo": "plano",
     "color": [
-     28,
-     52,
-     110
+     246,
+     238,
+     222
     ]
    },
    "animo": "curioso",
@@ -424,19 +424,19 @@
      "text": "MADRID 72,7 %",
      "x": 540,
      "y": 430,
-     "size": 100,
+     "size": 90,
      "color": "amarillo",
-     "at": "@72,7",
+     "at": "@Madrid",
      "golpe": true,
      "out": "@Ceuta",
      "hud": true
     },
     {
      "type": "rotulo",
-     "text": "CEUTA Y MELILLA: +20",
+     "text": "CEUTA Y MELILLA +20",
      "x": 540,
      "y": 430,
-     "size": 92,
+     "size": 66,
      "color": "rojo",
      "at": "@Ceuta",
      "golpe": true,

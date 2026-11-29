@@ -35,7 +35,7 @@ scenes = [
         dict(type="efecto", efecto="lluvia", objeto="papeleta", n=6, x0=640, x1=880, at="@España", vida=1.4),
     ]),
     # 2 · LA DIFERENCIA
-    dict(id="diferencia", fondo={"tipo": "plano", "color": AZUL}, animo="curioso", trans="barrido", footnote=F, lines=[
+    dict(id="diferencia", fondo={"tipo": "plano", "color": (246, 238, 222)}, animo="curioso", trans="barrido", footnote=F, lines=[
         V("Casi quince puntos más. Más de dieciocho millones y medio de personas.", "sorpresa"),
         V("Y eso sin contar el voto por correo.", "remate", 0.15),
     ], camara=[plano(0, "general", [540, 960], 0), plano("@millones", "general", [540, 900], 0.5, zoom=1.06)],
@@ -58,8 +58,8 @@ scenes = [
         mapa(R, 0, 1.2, orden=["Madrid"], acciones=[
             {"at": "@Madrid", "props": {"resalta": ["Madrid"]}, "sfx": "pop"},
             {"at": "@Ceuta", "props": {"resalta": ["Madrid", "Ceuta", "Melilla"]}, "sfx": "pop"}]),
-        rot("MADRID 72,7 %", 540, 430, "@72,7", 100, "amarillo", golpe=True, out="@Ceuta"),
-        rot("CEUTA Y MELILLA: +20", 540, 430, "@Ceuta", 92, "rojo", golpe=True),
+        rot("MADRID 72,7 %", 540, 430, "@Madrid", 90, "amarillo", golpe=True, out="@Ceuta"),
+        rot("CEUTA Y MELILLA +20", 540, 430, "@Ceuta", 66, "rojo", golpe=True),
     ]),
     # 4 · ¿RÉCORD?
     dict(id="record", fondo="colegio", animo="tension", musica="corte", trans="corte", footnote=F, lines=[

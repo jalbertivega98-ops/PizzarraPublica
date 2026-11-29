@@ -1,0 +1,6 @@
+Duración 42.3 s · 55 cambios visuales · uno cada 0.77 s de media · hueco máximo 4.53 s
+⚠ RITMO: 2.9 s sin cambios visuales entre 4.1 y 6.9 s
+⚠ RITMO: 3.5 s sin cambios visuales entre 10.6 y 14.1 s
+⚠ RITMO: 4.2 s sin cambios visuales entre 15.2 y 19.4 s
+⚠ RITMO: 4.5 s sin cambios visuales entre 23.5 y 28.1 s
+⚠ RITMO: 3.5 s sin cambios visuales entre 32.1 y 35.6 s

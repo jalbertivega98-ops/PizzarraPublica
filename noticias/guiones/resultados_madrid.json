@@ -1,0 +1,105 @@
+{
+ "slug": "resultados_madrid",
+ "titulo": "29N en Madrid",
+ "etiqueta": "RESULTADOS",
+ "antetitulo": "90 % ESCRUTADO",
+ "escenas": [
+  {
+   "tipo": "titular",
+   "texto": "PP 17",
+   "color": "PP",
+   "sub": "MADRID · 38 ESCAÑOS\ngana el PP con 17 diputados",
+   "golpe": "17",
+   "segundo": "VOX",
+   "texto2": "VOX +1",
+   "fuente": "Interior, escrutinio provisional · 90 % escrutado",
+   "lineas": [
+    {
+     "text": "Madrid: gana el PP, con 17 de los 38 diputados.",
+     "tono": "energia"
+    },
+    {
+     "text": "Y Vox gana un escaño respecto a 2023.",
+     "tono": "sorpresa"
+    }
+   ]
+  },
+  {
+   "tipo": "mapa",
+   "titulo": "MADRID HA VOTADO",
+   "resalta": [
+    "Madrid"
+   ],
+   "centro": [
+    -3.7,
+    40.5
+   ],
+   "zoom": 6.5,
+   "fuente": "Interior, escrutinio provisional · 90 % escrutado",
+   "etiquetas": [
+    {
+     "pos": [
+      -3.7,
+      40.65
+     ],
+     "texto": "PP 17"
+    }
+   ],
+   "lineas": [
+    {
+     "text": "Y ojo: Madrid reparte este año un escaño más, 38.",
+     "tono": "normal"
+    }
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "ESCAÑOS: HOY (2023)",
+   "max": 19.549999999999997,
+   "items": [
+    {
+     "label": "PP  (16)",
+     "valor": 17,
+     "color": "PP"
+    },
+    {
+     "label": "PSOE  (10)",
+     "valor": 10,
+     "color": "PSOE"
+    },
+    {
+     "label": "VOX  (5)",
+     "valor": 6,
+     "color": "VOX"
+    },
+    {
+     "label": "F. AMPLIO  (Sumar 6)",
+     "valor": 5,
+     "color": "FRENTE AMPLIO"
+    }
+   ],
+   "fuente": "Interior, escrutinio provisional · 90 % escrutado",
+   "lineas": [
+    {
+     "text": "PP 17. PSOE 10. Vox 6. Frente Amplio 5.",
+     "tono": "normal"
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "pregunta": "¿TE LO ESPERABAS?",
+   "cta": "SÍGUEME PARA MÁS",
+   "lineas": [
+    {
+     "text": "¿Te esperabas este resultado en Madrid? Te leo en comentarios.",
+     "tono": "energia"
+    }
+   ]
+  }
+ ],
+ "portada_t": 1.6,
+ "musica": 0.55,
+ "hype": true,
+ "voz": "gpMzl7dbkfC9dIxAqQZT"
+}

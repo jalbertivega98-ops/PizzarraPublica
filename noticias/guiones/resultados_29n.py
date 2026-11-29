@@ -42,7 +42,7 @@ def guion(d):
                        dict(label="PSOE", escanos=d["psoe"], color="PSOE"), dict(label="PP+UPN", escanos=d["pp"] + d["upn"], color="PP"),
                        dict(label="VOX", escanos=d["vox"], color="VOX")],
              lineas=[{"text": f"El PP gana con {d['pp']} diputados. El PSOE se queda en {d['psoe']}.", "tono": "normal"},
-                     {"text": f"Vox, {d['vox']}. Y la línea de 176… está justo ahí.", "tono": "intriga"}],
+                     {"text": f"Vox, {d['vox']}. Y la línea de 176… " + ("la pasan de largo." if der > 178 else "está justo ahí."), "tono": "intriga"}],
              fuente=f"{d['fuente']} · {d['escrutado']} % escrutado"),
         dict(tipo="barras", titulo="ESCAÑOS: 2023 → HOY", sufijo="", max=140,
              items=[dict(label=f"PP  (2023: 137)", valor=d["pp"], color="PP"), dict(label=f"PSOE  (2023: 121)", valor=d["psoe"], color="PSOE"),

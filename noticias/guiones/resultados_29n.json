@@ -1,28 +1,28 @@
 {
  "slug": "resultados_29n",
- "titulo": "PP + Vox: 186",
+ "titulo": "PP + Vox: 187",
  "etiqueta": "EN DIRECTO",
- "antetitulo": "29N · RESULTADOS",
+ "antetitulo": "90 % ESCRUTADO",
  "escenas": [
   {
    "tipo": "titular",
-   "texto": "186",
+   "texto": "187",
    "color": "#FFD400",
-   "sub": "PP + VOX + UPN\nMayoría absoluta con 10 de margen",
+   "sub": "PP + VOX + UPN\nMayoría absoluta con 11 de margen",
    "lineas": [
     {
-     "text": "186 escaños.",
+     "text": "187 escaños.",
      "tono": "remate"
     },
     {
-     "text": "PP, Vox y UPN tienen mayoría absoluta, con 10 de margen.",
+     "text": "PP, Vox y UPN tienen mayoría absoluta, con 11 de margen.",
      "tono": "energia"
     }
    ],
-   "golpe": "186",
+   "golpe": "187",
    "segundo": "mayoría",
    "texto2": "MAYORÍA ABSOLUTA",
-   "fuente": "Interior, escrutinio provisional · 60 % escrutado"
+   "fuente": "Interior, escrutinio provisional · 90 % escrutado"
   },
   {
    "tipo": "hemiciclo",
@@ -30,7 +30,7 @@
    "partidos": [
     {
      "label": "F. AMPLIO",
-     "escanos": 10,
+     "escanos": 11,
      "color": "FRENTE AMPLIO"
     },
     {
@@ -40,31 +40,31 @@
     },
     {
      "label": "PSOE",
-     "escanos": 117,
+     "escanos": 115,
      "color": "PSOE"
     },
     {
      "label": "PP+UPN",
-     "escanos": 136,
+     "escanos": 134,
      "color": "PP"
     },
     {
      "label": "VOX",
-     "escanos": 50,
+     "escanos": 53,
      "color": "VOX"
     }
    ],
    "lineas": [
     {
-     "text": "El PP gana con 134 diputados. El PSOE se queda en 117.",
+     "text": "El PP gana con 132 diputados. El PSOE se queda en 115.",
      "tono": "normal"
     },
     {
-     "text": "Vox, 50. Y la línea de 176… la pasan de largo.",
+     "text": "Vox, 53. Y la línea de 176… la pasan de largo.",
      "tono": "intriga"
     }
    ],
-   "fuente": "Interior, escrutinio provisional · 60 % escrutado"
+   "fuente": "Interior, escrutinio provisional · 90 % escrutado"
   },
   {
    "tipo": "barras",
@@ -74,28 +74,28 @@
    "items": [
     {
      "label": "PP  (2023: 137)",
-     "valor": 134,
+     "valor": 132,
      "color": "PP"
     },
     {
      "label": "PSOE  (2023: 121)",
-     "valor": 117,
+     "valor": 115,
      "color": "PSOE"
     },
     {
      "label": "VOX  (2023: 33)",
-     "valor": 50,
+     "valor": 53,
      "color": "VOX"
     },
     {
      "label": "F. AMPLIO  (Sumar 2023: 31)",
-     "valor": 10,
+     "valor": 11,
      "color": "FRENTE AMPLIO"
     }
    ],
    "lineas": [
     {
-     "text": "Comparado con 2023: Vox sube 17 escaños. El PSOE pierde 4.",
+     "text": "Comparado con 2023: Vox sube 20 escaños. El PSOE pierde 6.",
      "tono": "sorpresa"
     },
     {
@@ -137,19 +137,21 @@
   {
    "tipo": "cierre",
    "pregunta": "¿GOBIERNO PP-VOX?",
-   "cta": "SÍGUEME PARA EL FINAL",
+   "cta": "SÍGUEME PARA MÁS",
    "lineas": [
+    {
+     "text": "Y Sánchez ya ha llamado a Feijóo para felicitarle.",
+     "tono": "remate"
+    },
     {
      "text": "¿Gobierno de PP y Vox? Te leo en comentarios.",
      "tono": "energia"
-    },
-    {
-     "text": "Y sígueme: el recuento no ha terminado.",
-     "tono": "normal"
     }
    ]
   }
  ],
  "portada_t": 1.6,
- "musica": 0.55
+ "musica": 0.55,
+ "hype": true,
+ "voz": "gpMzl7dbkfC9dIxAqQZT"
 }

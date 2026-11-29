@@ -5,9 +5,9 @@ import json
 import os
 
 DATOS = dict(
-    escrutado="60",            # % escrutado (texto)
-    hora="22:03",
-    pp=134, upn=2, psoe=117, vox=50, fa=10,
+    escrutado="90",            # % escrutado (texto)
+    hora="22:55",
+    pp=132, upn=2, psoe=115, vox=53, fa=11,
     otros=[("ERC", 11), ("BILDU", 7), ("JUNTS", 5), ("ADELANTE", 4), ("PNV", 3), ("COMPROMÍS", 3), ("CC", 2), ("BNG", 2)],
     participacion=None,        # % final si se conoce, p. ej. "77,9"
     fuente="Interior, escrutinio provisional",
@@ -57,9 +57,9 @@ def guion(d):
              lineas=[{"text": "¿Y ahora qué? Se forman las Cortes, el Rey consulta a los partidos… y llega la investidura.", "tono": "normal"},
                      {"text": "En la primera votación hacen falta 176.", "tono": "remate"}],
              fuente="Constitución, art. 99"),
-        dict(tipo="cierre", pregunta="¿GOBIERNO PP-VOX?", cta="SÍGUEME PARA EL FINAL",
-             lineas=[{"text": "¿Gobierno de PP y Vox? Te leo en comentarios.", "tono": "energia"},
-                     {"text": "Y sígueme: el recuento no ha terminado.", "tono": "normal"}]),
+        dict(tipo="cierre", pregunta="¿GOBIERNO PP-VOX?", cta="SÍGUEME PARA MÁS",
+             lineas=[{"text": "Y Sánchez ya ha llamado a Feijóo para felicitarle.", "tono": "remate"},
+                     {"text": "¿Gobierno de PP y Vox? Te leo en comentarios.", "tono": "energia"}]),
     ]
     return dict(slug="resultados_29n", titulo="PP + Vox: " + gancho, etiqueta="EN DIRECTO", antetitulo=f"{d['escrutado']} % ESCRUTADO",
                 escenas=esc, portada_t=1.6, musica=0.55, hype=True, voz="gpMzl7dbkfC9dIxAqQZT")

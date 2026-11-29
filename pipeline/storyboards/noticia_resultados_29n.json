@@ -3,19 +3,19 @@
  "estilo": "viva",
  "voice": {
   "engine": "elevenlabs",
-  "voice_id": "Iohr8NC0THLcVZXLaHlP"
+  "voice_id": "gpMzl7dbkfC9dIxAqQZT"
  },
  "scenes": [
   {
    "id": "e0",
    "lines": [
     {
-     "text": "186 escaños.",
-     "tono": "remate"
+     "text": "187 escaños.",
+     "tono": "hype_remate"
     },
     {
-     "text": "PP, Vox y UPN tienen mayoría absoluta, con 10 de margen.",
-     "tono": "energia"
+     "text": "PP, Vox y UPN tienen mayoría absoluta, con 11 de margen.",
+     "tono": "hype"
     }
    ]
   },
@@ -23,12 +23,12 @@
    "id": "e1",
    "lines": [
     {
-     "text": "El PP gana con 134 diputados. El PSOE se queda en 117.",
-     "tono": "normal"
+     "text": "El PP gana con 132 diputados. El PSOE se queda en 115.",
+     "tono": "hype"
     },
     {
-     "text": "Vox, 50. Y la línea de 176… la pasan de largo.",
-     "tono": "intriga"
+     "text": "Vox, 53. Y la línea de 176… la pasan de largo.",
+     "tono": "hype"
     }
    ]
   },
@@ -36,12 +36,12 @@
    "id": "e2",
    "lines": [
     {
-     "text": "Comparado con 2023: Vox sube 17 escaños. El PSOE pierde 4.",
-     "tono": "sorpresa"
+     "text": "Comparado con 2023: Vox sube 20 escaños. El PSOE pierde 6.",
+     "tono": "hype"
     },
     {
      "text": "Y el PP… baja respecto a 2023, pero gana.",
-     "tono": "normal"
+     "tono": "hype"
     }
    ]
   },
@@ -50,11 +50,11 @@
    "lines": [
     {
      "text": "¿Y ahora qué? Se forman las Cortes, el Rey consulta a los partidos… y llega la investidura.",
-     "tono": "normal"
+     "tono": "hype"
     },
     {
      "text": "En la primera votación hacen falta 176.",
-     "tono": "remate"
+     "tono": "hype_remate"
     }
    ]
   },
@@ -62,12 +62,12 @@
    "id": "e4",
    "lines": [
     {
-     "text": "¿Gobierno de PP y Vox? Te leo en comentarios.",
-     "tono": "energia"
+     "text": "Y Sánchez ya ha llamado a Feijóo para felicitarle.",
+     "tono": "hype_remate"
     },
     {
-     "text": "Y sígueme: el recuento no ha terminado.",
-     "tono": "normal"
+     "text": "¿Gobierno de PP y Vox? Te leo en comentarios.",
+     "tono": "hype"
     }
    ]
   }

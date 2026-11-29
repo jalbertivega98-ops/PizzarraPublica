@@ -10,9 +10,9 @@ DATOS = {
     "cataluna": dict(nombre="Cataluña", total=48, centro=[1.6, 41.75], zoom=3.4, escrutado="90",
                      provincias=["Barcelona", "Tarragona", "Lérida", "Gerona"],
                      # (etiqueta, escaños hoy, color, escaños 2023 o None)
-                     partidos=[("PSC", 0, "PSOE", 19), ("PP", 0, "PP", 6), ("ERC", 0, "#F2B400", 7), ("JUNTS", 0, "#20C0B0", 7),
-                               ("VOX", 0, "VOX", 2), ("F. AMPLIO", 0, "FRENTE AMPLIO", 7)]),
-    "madrid": dict(nombre="Madrid", total=37, centro=[-3.7, 40.5], zoom=6.5, escrutado="90",
+                     partidos=[("PSC", 15, "PSOE", 19), ("PP", 9, "PP", 6), ("ERC", 11, "#F2B400", 7), ("JUNTS", 5, "#20C0B0", 7),
+                               ("VOX", 5, "VOX", 2), ("F. AMPLIO", 3, "FRENTE AMPLIO", 7)]),
+    "madrid": dict(nombre="Madrid", total=38, centro=[-3.7, 40.5], zoom=6.5, escrutado="90",
                    provincias=["Madrid"],
                    partidos=[("PP", 0, "PP", 16), ("PSOE", 0, "PSOE", 10), ("VOX", 0, "VOX", 5), ("F. AMPLIO", 0, "FRENTE AMPLIO", 6)]),
 }
@@ -23,7 +23,7 @@ def guion(r, d):
     ps.sort(key=lambda p: -p[1])
     gan, n = ps[0][0], ps[0][1]
     deltas = [(p[0], p[1] - p[3]) for p in ps if p[3] is not None and p[0] != "F. AMPLIO"]
-    salto = max(deltas, key=lambda x: abs(x[1]))
+    salto = max(deltas, key=lambda x: (abs(x[1]), x[1] > 0))  # empate → la subida
     art = "el " if gan not in ("VOX",) else ""
     art = "" if gan in ("JUNTS", "ERC", "VOX") else "el "
     verbo = "gana " + art + gan.title().replace("Psc", "PSC").replace("Psoe", "PSOE").replace("Pp", "PP").replace("Erc", "ERC")
@@ -33,7 +33,7 @@ def guion(r, d):
     esc = [
         dict(tipo="titular", texto=f"{gan} {n}", color=ps[0][2] if ps[0][2].startswith("#") else ps[0][2], sub=f"{d['nombre'].upper()} · {d['total']} ESCAÑOS\n{verbo} con {n} diputados",
              golpe=str(n), segundo=nom_salto.split()[0], texto2=f"{nom_salto.upper()} {s}", fuente=f,
-             lineas=[{"text": f"{d['nombre']}: {verbo}, con {n} de sus {d['total']} diputados.", "tono": "energia"},
+             lineas=[{"text": f"{d['nombre']}: {verbo}, con {n} de los {d['total']} diputados.", "tono": "energia"},
                      {"text": f"Y el gran cambio es {'' if nom_salto in ('ERC', 'JUNTS', 'VOX') else 'el '}{nom_salto.title().replace('Psc','PSC').replace('Psoe','PSOE').replace('Pp','PP').replace('Erc','ERC')}: {'sube' if salto[1] > 0 else 'pierde'} {abs(salto[1])} respecto a 2023.", "tono": "sorpresa"}]),
         dict(tipo="mapa", titulo=f"{d['nombre'].upper()} HA VOTADO", resalta=d["provincias"], centro=d["centro"], zoom=d["zoom"], fuente=f,
              etiquetas=[dict(pos=[d["centro"][0], d["centro"][1] + 0.15 * 6.5 / d["zoom"]], texto=f"{gan} {n}")],

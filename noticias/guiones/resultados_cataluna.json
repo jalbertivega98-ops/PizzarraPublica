@@ -1,0 +1,118 @@
+{
+ "slug": "resultados_cataluna",
+ "titulo": "29N en Cataluña",
+ "etiqueta": "RESULTADOS",
+ "antetitulo": "90 % ESCRUTADO",
+ "escenas": [
+  {
+   "tipo": "titular",
+   "texto": "PSC 15",
+   "color": "PSOE",
+   "sub": "CATALUÑA · 48 ESCAÑOS\ngana el PSC con 15 diputados",
+   "golpe": "15",
+   "segundo": "ERC",
+   "texto2": "ERC +4",
+   "fuente": "Interior, escrutinio provisional · 90 % escrutado",
+   "lineas": [
+    {
+     "text": "Cataluña: gana el PSC, con 15 de los 48 diputados.",
+     "tono": "energia"
+    },
+    {
+     "text": "Y el gran cambio es ERC: sube 4 respecto a 2023.",
+     "tono": "sorpresa"
+    }
+   ]
+  },
+  {
+   "tipo": "mapa",
+   "titulo": "CATALUÑA HA VOTADO",
+   "resalta": [
+    "Barcelona",
+    "Tarragona",
+    "Lérida",
+    "Gerona"
+   ],
+   "centro": [
+    1.6,
+    41.75
+   ],
+   "zoom": 3.4,
+   "fuente": "Interior, escrutinio provisional · 90 % escrutado",
+   "etiquetas": [
+    {
+     "pos": [
+      1.6,
+      42.036764705882355
+     ],
+     "texto": "PSC 15"
+    }
+   ],
+   "lineas": [
+    {
+     "text": "Así queda el reparto de sus 48 escaños.",
+     "tono": "normal"
+    }
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "ESCAÑOS: HOY (2023)",
+   "max": 17.25,
+   "items": [
+    {
+     "label": "PSC  (19)",
+     "valor": 15,
+     "color": "PSOE"
+    },
+    {
+     "label": "ERC  (7)",
+     "valor": 11,
+     "color": "#F2B400"
+    },
+    {
+     "label": "PP  (6)",
+     "valor": 9,
+     "color": "PP"
+    },
+    {
+     "label": "JUNTS  (7)",
+     "valor": 5,
+     "color": "#20C0B0"
+    },
+    {
+     "label": "VOX  (2)",
+     "valor": 5,
+     "color": "VOX"
+    },
+    {
+     "label": "F. AMPLIO  (Sumar 7)",
+     "valor": 3,
+     "color": "FRENTE AMPLIO"
+    }
+   ],
+   "fuente": "Interior, escrutinio provisional · 90 % escrutado",
+   "lineas": [
+    {
+     "text": "PSC 15. ERC 11. PP 9. Junts 5. Vox 5.",
+     "tono": "normal"
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "pregunta": "¿TE LO ESPERABAS?",
+   "cta": "SÍGUEME PARA MÁS",
+   "lineas": [
+    {
+     "text": "¿Te esperabas este resultado en Cataluña? Te leo en comentarios.",
+     "tono": "energia"
+    }
+   ]
+  }
+ ],
+ "portada_t": 1.6,
+ "musica": 0.55,
+ "hype": true,
+ "voz": "gpMzl7dbkfC9dIxAqQZT"
+}

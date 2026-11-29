@@ -1,0 +1,50 @@
+{
+ "slug": "noticia_resultados_cataluna",
+ "estilo": "viva",
+ "voice": {
+  "engine": "elevenlabs",
+  "voice_id": "gpMzl7dbkfC9dIxAqQZT"
+ },
+ "scenes": [
+  {
+   "id": "e0",
+   "lines": [
+    {
+     "text": "Cataluña: gana el PSC, con 15 de los 48 diputados.",
+     "tono": "hype"
+    },
+    {
+     "text": "Y el gran cambio es ERC: sube 4 respecto a 2023.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "lines": [
+    {
+     "text": "Así queda el reparto de sus 48 escaños.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "lines": [
+    {
+     "text": "PSC 15. ERC 11. PP 9. Junts 5. Vox 5.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "lines": [
+    {
+     "text": "¿Te esperabas este resultado en Cataluña? Te leo en comentarios.",
+     "tono": "hype"
+    }
+   ]
+  }
+ ]
+}

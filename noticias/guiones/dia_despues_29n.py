@@ -21,7 +21,7 @@ G["perdedores_29n"] = dict(slug="perdedores_29n", titulo="Los grandes perdedores
          lineas=[{"text": "¿Quién ha perdido más: Podemos, Frente Amplio o Sánchez? Te leo en comentarios.", "tono": "energia"}]),
 ], **V)
 G["participacion_record_29n"] = dict(slug="participacion_record_29n", titulo="Récord de participación el 29N", etiqueta="RÉCORD", antetitulo="29N", escenas=[
-    dict(tipo="contador", valor=79.52, decimales=2, sufijo=" %", color="#FFD400", label="votó el 29N", nota="LA MÁS ALTA DEL SIGLO",
+    dict(tipo="contador", valor=79.52, decimales=2, sufijo=" %", color="#FFD400", tam=240, label="votó el 29N", nota="LA MÁS ALTA DEL SIGLO",
          fuente="Interior · participación 79,52 % (vía Infobae)",
          lineas=[{"text": "Con los resultados ya cerrados, ya podemos saber que el 29 de noviembre votó casi el 80 % de España.", "tono": "energia"},
                  {"text": "Es la participación más alta de este siglo.", "tono": "remate"}]),
@@ -47,7 +47,7 @@ G["y_ahora_que_29n"] = dict(slug="y_ahora_que_29n", titulo="¿Y ahora qué pasa 
     dict(tipo="titular", texto="VOX", color="VOX", sub="AL GOBIERNO\nPor primera vez desde la Transición", golpe="Vox", segundo="primera", texto2="HISTÓRICO",
          fuente="Infobae, 30/11",
          lineas=[{"text": "Y lo que más cambia: Vox puede entrar en un Gobierno por primera vez desde la Transición.", "tono": "sorpresa"}]),
-    dict(tipo="titular", texto="EN FUNCIONES", color="PSOE", tam=190, sub="PEDRO SÁNCHEZ\nNo dimite… de momento", golpe="funciones", segundo="mayo", texto2="¿HASTA MAYO?",
+    dict(tipo="titular", texto="EN FUNCIONES", color="PSOE", tam=190, sub="PEDRO SÁNCHEZ\nNo dimite… de momento", golpe="funciones", segundo="dimitido", texto2="¿HASTA MAYO?",
          fuente="Ley 50/1997 · Infobae, 30/11",
          lineas=[{"text": "¿Y Sánchez? Sigue en funciones hasta el nuevo Gobierno. No ha dimitido, y en el PSOE creen que aguantará hasta mayo.", "tono": "intriga"}]),
     dict(tipo="cierre", pregunta="¿QUÉ CAMBIARÍAS PRIMERO?", cta="SÍGUEME PARA MÁS",

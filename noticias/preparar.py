@@ -132,7 +132,7 @@ def musica(dur, bpm=118):
     t = np.arange(n) / SR
     beat = 60 / bpm
     out = np.zeros(n)
-    k = impacto() * 0.35
+    k = impacto() * 0.12  # bombo suave
     for b in np.arange(0, dur, beat):
         i = int(b * SR)
         out[i:i + len(k)] += k[: n - i]
@@ -203,15 +203,9 @@ def linea_tiempo(g, out_dir):
     for t0, a in voces:
         poner(voz, a, t0)
     fx = np.zeros(n)
+    # joel 30/11: nada de golpes fuertes («¡guac!»): solo un barrido suave entre escenas
     for e in escenas:
-        poner(fx, whoosh(), max(0, e["t0"] - 0.15))
-        if e.get("golpe_t") is not None:
-            poner(fx, impacto(), e["golpe_t"])
-        elif e["tipo"] in ("titular", "contador", "versus", "hemiciclo"):
-            poner(fx, impacto(), e["t0"] + 0.12)
-        if e["tipo"] == "contador":
-            for k in range(14):
-                poner(fx, tic(), e["t0"] + 0.15 + k * 0.07)
+        poner(fx, whoosh() * 0.35, max(0, e["t0"] - 0.15))
     mus = musica(dur) * float(g.get("musica", 0.55))
     # ducking de la música bajo la voz
     envv = np.convolve(np.abs(voz), np.ones(4410) / 4410, "same")

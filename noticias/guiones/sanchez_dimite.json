@@ -1,0 +1,107 @@
+{
+ "slug": "sanchez_dimite",
+ "titulo": "Pedro Sánchez dimite",
+ "etiqueta": "ÚLTIMA HORA",
+ "antetitulo": "30 NOV",
+ "hype": true,
+ "voz": "gpMzl7dbkfC9dIxAqQZT",
+ "musica": 0.45,
+ "portada_t": 1.6,
+ "escenas": [
+  {
+   "tipo": "titular",
+   "texto": "DIMITE",
+   "color": "PSOE",
+   "sub": "PEDRO SÁNCHEZ\nDeja el PSOE y su escaño",
+   "golpe": "dimite",
+   "segundo": "escaño",
+   "texto2": "TRAS 8 AÑOS",
+   "fuente": "Comparecencia de Pedro Sánchez, 30/11 (vía RTVE y Cuadernos Manchegos)",
+   "lineas": [
+    {
+     "text": "Ya es oficial: Pedro Sánchez dimite.",
+     "tono": "remate"
+    },
+    {
+     "text": "Un día después de perder las elecciones, deja de ser el líder del PSOE y renuncia a su escaño.",
+     "tono": "energia"
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "LO QUE DEJA",
+   "items": [
+    {
+     "texto": "Secretario general del PSOE",
+     "color": "PSOE"
+    },
+    {
+     "texto": "Su escaño de diputado por Madrid",
+     "color": "#FFFFFF"
+    },
+    {
+     "texto": "La Internacional Socialista",
+     "color": "#FFD400"
+    }
+   ],
+   "fuente": "Comparecencia de Pedro Sánchez, 30/11 (vía RTVE y Cuadernos Manchegos)",
+   "lineas": [
+    {
+     "text": "Deja la dirección del PSOE, su acta de diputado y la presidencia de la Internacional Socialista.",
+     "tono": "normal"
+    }
+   ]
+  },
+  {
+   "tipo": "titular",
+   "texto": "«LA IZQUIERDA NO SUMA»",
+   "tam": 120,
+   "color": "#FFD400",
+   "sub": "PEDRO SÁNCHEZ\nHoy, tras la Ejecutiva del PSOE",
+   "fuente": "Comparecencia de Pedro Sánchez, 30/11 (vía RTVE y Cuadernos Manchegos)",
+   "lineas": [
+    {
+     "text": "Sus palabras: el resultado fue inequívoco, la izquierda no suma.",
+     "tono": "intriga"
+    },
+    {
+     "text": "Y avisa: desde hoy es un militante más.",
+     "tono": "normal"
+    }
+   ]
+  },
+  {
+   "tipo": "titular",
+   "texto": "EN FUNCIONES",
+   "tam": 190,
+   "color": "PSOE",
+   "sub": "SIGUE DE PRESIDENTE\nhasta que haya nuevo Gobierno",
+   "golpe": "funciones",
+   "segundo": "gestora",
+   "texto2": "PSOE: GESTORA",
+   "fuente": "Comparecencia de Pedro Sánchez, 30/11 (vía RTVE y Cuadernos Manchegos)",
+   "lineas": [
+    {
+     "text": "Ojo: sigue como presidente en funciones hasta el nuevo Gobierno.",
+     "tono": "sorpresa"
+    },
+    {
+     "text": "Y el PSOE queda en manos de una gestora hasta después de las elecciones de mayo.",
+     "tono": "normal"
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "pregunta": "¿QUIÉN DEBE LIDERAR EL PSOE?",
+   "cta": "SÍGUEME PARA MÁS",
+   "lineas": [
+    {
+     "text": "¿Quién debería liderar ahora el PSOE? Te leo en comentarios.",
+     "tono": "energia"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "noticia_sanchez_dimite",
+ "estilo": "viva",
+ "voice": {
+  "engine": "elevenlabs",
+  "voice_id": "gpMzl7dbkfC9dIxAqQZT"
+ },
+ "scenes": [
+  {
+   "id": "e0",
+   "lines": [
+    {
+     "text": "Ya es oficial: Pedro Sánchez dimite.",
+     "tono": "hype_remate"
+    },
+    {
+     "text": "Un día después de perder las elecciones, deja de ser el líder del PSOE y renuncia a su escaño.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "lines": [
+    {
+     "text": "Deja la dirección del PSOE, su acta de diputado y la presidencia de la Internacional Socialista.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "lines": [
+    {
+     "text": "Sus palabras: el resultado fue inequívoco, la izquierda no suma.",
+     "tono": "hype"
+    },
+    {
+     "text": "Y avisa: desde hoy es un militante más.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "lines": [
+    {
+     "text": "Ojo: sigue como presidente en funciones hasta el nuevo Gobierno.",
+     "tono": "hype"
+    },
+    {
+     "text": "Y el PSOE queda en manos de una gestora hasta después de las elecciones de mayo.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "lines": [
+    {
+     "text": "¿Quién debería liderar ahora el PSOE? Te leo en comentarios.",
+     "tono": "hype"
+    }
+   ]
+  }
+ ]
+}

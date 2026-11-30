@@ -1,0 +1,54 @@
+{
+ "slug": "noticia_sucesor_sanchez",
+ "estilo": "viva",
+ "voice": {
+  "engine": "elevenlabs",
+  "voice_id": "gpMzl7dbkfC9dIxAqQZT"
+ },
+ "scenes": [
+  {
+   "id": "e0",
+   "lines": [
+    {
+     "text": "Sánchez se va. Y ahora la gran pregunta: ¿quién manda en el PSOE?",
+     "tono": "hype"
+    },
+    {
+     "text": "El sábado se reúne el Comité Federal para nombrar una gestora.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "lines": [
+    {
+     "text": "Y los nombres que más suenan para sucederle: Salvador Illa, Emiliano García-Page y Félix Bolaños.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "lines": [
+    {
+     "text": "Ojo: en una encuesta de septiembre, García-Page era el favorito de los votantes socialistas.",
+     "tono": "hype"
+    },
+    {
+     "text": "Y fue quien más avisó: en diez años, dijo, no oyó a Sánchez reconocer ni un solo error.",
+     "tono": "hype_remate"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "lines": [
+    {
+     "text": "¿Illa, Page o Bolaños? ¿Quién debería liderar el PSOE? Te leo en comentarios.",
+     "tono": "hype"
+    }
+   ]
+  }
+ ]
+}

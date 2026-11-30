@@ -11,7 +11,7 @@ g = dict(slug="sanchez_dimite", titulo="Pedro Sánchez dimite", etiqueta="ÚLTIM
     dict(tipo="lista", titulo="LO QUE DEJA", items=[dict(texto="Secretario general del PSOE", color="PSOE"), dict(texto="Su escaño de diputado por Madrid", color="#FFFFFF"),
          dict(texto="La Internacional Socialista", color="#FFD400")], fuente=F,
          lineas=[{"text": "Deja la dirección del PSOE, su acta de diputado y la presidencia de la Internacional Socialista.", "tono": "normal"}]),
-    dict(tipo="titular", texto="«LA IZQUIERDA NO SUMA»", tam=120, color="#FFD400", sub="PEDRO SÁNCHEZ\nHoy, tras la Ejecutiva del PSOE", fuente=F,
+    dict(tipo="titular", texto="\"LA IZQUIERDA NO SUMA\"", tam=120, color="#FFD400", sub="PEDRO SÁNCHEZ\nHoy, tras la Ejecutiva del PSOE", fuente=F,
          lineas=[{"text": "Sus palabras: el resultado fue inequívoco, la izquierda no suma.", "tono": "intriga"},
                  {"text": "Y avisa: desde hoy es un militante más.", "tono": "normal"}]),
     dict(tipo="titular", texto="EN FUNCIONES", tam=190, color="PSOE", sub="SIGUE DE PRESIDENTE\nhasta que haya nuevo Gobierno", golpe="funciones", segundo="gestora", texto2="PSOE: GESTORA",

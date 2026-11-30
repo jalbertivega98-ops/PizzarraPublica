@@ -1,0 +1,54 @@
+{
+ "slug": "noticia_perdedores_29n",
+ "estilo": "viva",
+ "voice": {
+  "engine": "elevenlabs",
+  "voice_id": "gpMzl7dbkfC9dIxAqQZT"
+ },
+ "scenes": [
+  {
+   "id": "e0",
+   "lines": [
+    {
+     "text": "Con los resultados ya cerrados, ya podemos saber quiénes son los grandes perdedores del veintinueve de noviembre.",
+     "tono": "hype"
+    },
+    {
+     "text": "Número uno: Podemos. Cero diputados.",
+     "tono": "hype_remate"
+    },
+    {
+     "text": "En dos mil dieciséis tenía setenta y uno. E Irene Montero deja la política.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "lines": [
+    {
+     "text": "Número dos: Frente Amplio. Sumar tenía treinta y un diputados. Ahora, once.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "lines": [
+    {
+     "text": "Y número tres: Pedro Sánchez. Pierde cinco escaños… y la Moncloa, después de ocho años.",
+     "tono": "hype_remate"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "lines": [
+    {
+     "text": "¿Quién ha perdido más: Podemos, Frente Amplio o Sánchez? Te leo en comentarios.",
+     "tono": "hype"
+    }
+   ]
+  }
+ ]
+}

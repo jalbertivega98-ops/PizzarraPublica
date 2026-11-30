@@ -1,0 +1,58 @@
+{
+ "slug": "noticia_participacion_record_29n",
+ "estilo": "viva",
+ "voice": {
+  "engine": "elevenlabs",
+  "voice_id": "gpMzl7dbkfC9dIxAqQZT"
+ },
+ "scenes": [
+  {
+   "id": "e0",
+   "lines": [
+    {
+     "text": "Con los resultados ya cerrados, ya podemos saber que el veintinueve de noviembre votó casi el ochenta por ciento de España.",
+     "tono": "hype"
+    },
+    {
+     "text": "Es la participación más alta de este siglo.",
+     "tono": "hype_remate"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "lines": [
+    {
+     "text": "Son trece puntos más que en dos mil veintitrés.",
+     "tono": "hype"
+    },
+    {
+     "text": "Solo la de mil novecientos ochenta y dos la supera: el año de la mayoría de Felipe González.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "lines": [
+    {
+     "text": "Y el gran fallo: el CIS de Tezanos daba ganador al PSOE, con hasta ciento cuarenta y tres escaños.",
+     "tono": "hype"
+    },
+    {
+     "text": "Resultado real: PP ciento treinta y dos. PSOE ciento dieciséis.",
+     "tono": "hype_remate"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "lines": [
+    {
+     "text": "¿Y tú, fuiste a votar? Te leo en comentarios.",
+     "tono": "hype"
+    }
+   ]
+  }
+ ]
+}

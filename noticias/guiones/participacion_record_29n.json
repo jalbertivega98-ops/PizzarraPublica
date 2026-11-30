@@ -1,0 +1,101 @@
+{
+ "slug": "participacion_record_29n",
+ "titulo": "Récord de participación el 29N",
+ "etiqueta": "RÉCORD",
+ "antetitulo": "29N",
+ "escenas": [
+  {
+   "tipo": "contador",
+   "valor": 79.52,
+   "decimales": 2,
+   "sufijo": " %",
+   "color": "#FFD400",
+   "label": "votó el 29N",
+   "nota": "LA MÁS ALTA DEL SIGLO",
+   "fuente": "Interior · participación 79,52 % (vía Infobae)",
+   "lineas": [
+    {
+     "text": "Con los resultados ya cerrados, ya podemos saber que el 29 de noviembre votó casi el 80 % de España.",
+     "tono": "energia"
+    },
+    {
+     "text": "Es la participación más alta de este siglo.",
+     "tono": "remate"
+    }
+   ]
+  },
+  {
+   "tipo": "versus",
+   "titulo": "PARTICIPACIÓN",
+   "a": {
+    "label": "2023",
+    "valor": 66.6,
+    "decimales": 1,
+    "color": "#9AA3AE"
+   },
+   "b": {
+    "label": "2026",
+    "valor": 79.5,
+    "decimales": 1,
+    "color": "#FFD400"
+   },
+   "sufijo": " %",
+   "diferencia": "+13 PUNTOS",
+   "fuente": "Interior (vía El Español): 2023 66,6 % · 2026 79,5 %",
+   "lineas": [
+    {
+     "text": "Son 13 puntos más que en 2023.",
+     "tono": "sorpresa"
+    },
+    {
+     "text": "Solo la de 1982 la supera: el año de la mayoría de Felipe González.",
+     "tono": "normal"
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "titulo": "Y EL CIS DE TEZANOS DECÍA…",
+   "items": [
+    {
+     "texto": "PSOE: de 134 a 143 escaños",
+     "color": "PSOE"
+    },
+    {
+     "texto": "PP: de 98 a 106 escaños",
+     "color": "PP"
+    },
+    {
+     "texto": "REALIDAD: PP 132 · PSOE 116",
+     "color": "#FFD400"
+    }
+   ],
+   "fuente": "CIS, macroencuesta del 12/11 · resultado definitivo (vía Infobae)",
+   "lineas": [
+    {
+     "text": "Y el gran fallo: el CIS de Tezanos daba ganador al PSOE, con hasta 143 escaños.",
+     "tono": "sorpresa"
+    },
+    {
+     "text": "Resultado real: PP 132. PSOE 116.",
+     "tono": "remate"
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "pregunta": "¿FUISTE A VOTAR?",
+   "cta": "SÍGUEME PARA MÁS",
+   "lineas": [
+    {
+     "text": "¿Y tú, fuiste a votar? Te leo en comentarios.",
+     "tono": "energia"
+    }
+   ]
+  }
+ ],
+ "hype": true,
+ "voz": "gpMzl7dbkfC9dIxAqQZT",
+ "musica": 0.55,
+ "portada_t": 1.6
+}

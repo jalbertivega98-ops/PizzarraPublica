@@ -1,0 +1,91 @@
+{
+ "slug": "perdedores_29n",
+ "titulo": "Los grandes perdedores del 29N",
+ "etiqueta": "LOS PERDEDORES",
+ "antetitulo": "RESULTADO FINAL",
+ "escenas": [
+  {
+   "tipo": "titular",
+   "texto": "0",
+   "color": "#7B3FA0",
+   "sub": "PODEMOS\nNi un solo diputado",
+   "golpe": "Cero",
+   "segundo": "setenta",
+   "texto2": "EN 2016 TENÍA 71",
+   "fuente": "Interior · Podemos 0,31 % (vía OKDiario)",
+   "lineas": [
+    {
+     "text": "Con los resultados ya cerrados, ya podemos saber quiénes son los grandes perdedores del 29 de noviembre.",
+     "tono": "energia"
+    },
+    {
+     "text": "Número uno: Podemos. Cero diputados.",
+     "tono": "remate"
+    },
+    {
+     "text": "En 2016 tenía 71. E Irene Montero deja la política.",
+     "tono": "sorpresa"
+    }
+   ]
+  },
+  {
+   "tipo": "versus",
+   "titulo": "FRENTE AMPLIO SE HUNDE",
+   "a": {
+    "label": "Sumar 2023",
+    "valor": 31,
+    "color": "SUMAR"
+   },
+   "b": {
+    "label": "F. Amplio 2026",
+    "valor": 11,
+    "color": "#9B0058"
+   },
+   "diferencia": "−20 ESCAÑOS",
+   "fuente": "Interior, escrutinio definitivo (vía Infobae)",
+   "lineas": [
+    {
+     "text": "Número dos: Frente Amplio. Sumar tenía 31 diputados. Ahora, 11.",
+     "tono": "sorpresa"
+    }
+   ]
+  },
+  {
+   "tipo": "versus",
+   "titulo": "PEDRO SÁNCHEZ",
+   "a": {
+    "label": "PSOE 2023",
+    "valor": 121,
+    "color": "PSOE"
+   },
+   "b": {
+    "label": "PSOE 2026",
+    "valor": 116,
+    "color": "#8E1712"
+   },
+   "diferencia": "ADIÓS A LA MONCLOA",
+   "fuente": "Interior, escrutinio definitivo (vía Infobae)",
+   "lineas": [
+    {
+     "text": "Y número tres: Pedro Sánchez. Pierde 5 escaños… y la Moncloa, después de 8 años.",
+     "tono": "remate"
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "pregunta": "¿QUIÉN HA PERDIDO MÁS?",
+   "cta": "SÍGUEME PARA MÁS",
+   "lineas": [
+    {
+     "text": "¿Quién ha perdido más: Podemos, Frente Amplio o Sánchez? Te leo en comentarios.",
+     "tono": "energia"
+    }
+   ]
+  }
+ ],
+ "hype": true,
+ "voz": "gpMzl7dbkfC9dIxAqQZT",
+ "musica": 0.55,
+ "portada_t": 1.6
+}

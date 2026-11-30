@@ -1,0 +1,59 @@
+{
+ "slug": "noticia_y_ahora_que_29n",
+ "estilo": "viva",
+ "voice": {
+  "engine": "elevenlabs",
+  "voice_id": "gpMzl7dbkfC9dIxAqQZT"
+ },
+ "scenes": [
+  {
+   "id": "e0",
+   "lines": [
+    {
+     "text": "Con los resultados ya cerrados, ya podemos saber qué pasa ahora. Apunta esta fecha: veintitrés de diciembre.",
+     "tono": "hype"
+    },
+    {
+     "text": "Se forman las nuevas Cortes. Luego, el Rey consulta a los partidos… y llega la investidura de Feijóo.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "lines": [
+    {
+     "text": "En la primera votación necesita ciento setenta y seis. PP, Vox y UPN suman ciento ochenta y seis.",
+     "tono": "hype_remate"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "lines": [
+    {
+     "text": "Y lo que más cambia: Vox puede entrar en un Gobierno por primera vez desde la Transición.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "lines": [
+    {
+     "text": "¿Y Sánchez? Sigue en funciones hasta el nuevo Gobierno. No ha dimitido, y en el PSOE creen que aguantará hasta mayo.",
+     "tono": "hype"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "lines": [
+    {
+     "text": "¿Qué es lo primero que debería cambiar el nuevo Gobierno? Te leo en comentarios.",
+     "tono": "hype"
+    }
+   ]
+  }
+ ]
+}

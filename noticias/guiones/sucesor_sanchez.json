@@ -11,6 +11,7 @@
   {
    "tipo": "titular",
    "texto": "¿QUIÉN?",
+   "tam": 270,
    "color": "PSOE",
    "sub": "SUCEDE A SÁNCHEZ\nen el PSOE",
    "golpe": "quién",

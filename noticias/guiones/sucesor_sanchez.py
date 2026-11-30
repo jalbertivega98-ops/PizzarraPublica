@@ -5,7 +5,7 @@ import json, os
 F = "Estrella Digital y El Diario de Madrid, 30/11"
 g = dict(slug="sucesor_sanchez", titulo="¿Quién sucede a Sánchez?", etiqueta="ÚLTIMA HORA", antetitulo="30 NOV", hype=True, voz="gpMzl7dbkfC9dIxAqQZT",
          musica=0.45, portada_t=1.6, escenas=[
-    dict(tipo="titular", texto="¿QUIÉN?", color="PSOE", sub="SUCEDE A SÁNCHEZ\nen el PSOE", golpe="quién", segundo="sábado", texto2="SÁBADO: GESTORA", fuente=F,
+    dict(tipo="titular", texto="¿QUIÉN?", tam=270, color="PSOE", sub="SUCEDE A SÁNCHEZ\nen el PSOE", golpe="quién", segundo="sábado", texto2="SÁBADO: GESTORA", fuente=F,
          lineas=[{"text": "Sánchez se va. Y ahora la gran pregunta: ¿quién manda en el PSOE?", "tono": "energia"},
                  {"text": "El sábado se reúne el Comité Federal para nombrar una gestora.", "tono": "normal"}]),
     dict(tipo="lista", titulo="LOS QUE MÁS SUENAN", items=[dict(texto="Salvador Illa", color="PSOE"), dict(texto="Emiliano García-Page", color="#FFD400"),

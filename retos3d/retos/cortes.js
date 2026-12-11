@@ -39,8 +39,8 @@ export function run(cfg) {
   const st = E.makeStage(cfg.stage);
   const { scene, camera, renderer, key, rim } = st;
   E.counter(scene); E.board(scene, cfg.board);
-  const shadow = E.blobShadow(scene, { rx: R[0] * 1.15, rz: R[2] * 1.12, alpha: 0.7 });
-  const shadowPile = E.blobShadow(scene, { rx: 1.9, rz: 1.9, alpha: 0 });
+  const shadow = E.blobShadow(scene, { rx: R[0] * 0.95, rz: R[2] * 0.9, alpha: 0.5 });
+  const shadowPile = E.blobShadow(scene, { rx: 1.7, rz: 1.5, alpha: 0 });
   const knife = E.makeKnife(cfg.knife); scene.add(knife.main); knife.ghosts.forEach((g) => scene.add(g));
 
   // ---- modelo de cortes ----
@@ -91,14 +91,14 @@ export function run(cfg) {
   let pile = null;
   function buildPile() {
     const rr = E.rng(seed + 99); const cs = (2 * R[0]) / (V + 1); const G = 160, off = G / 2; const Hm = new Float32Array(G * G);
-    const idx = cells.map((_, i) => i).sort((a, b) => cells[a].c[1] - cells[b].c[1]);
+    const jit = cells.map(() => rr() * R[1] * 1.2); const idx = cells.map((_, i) => i).sort((a, b) => cells[a].c[1] + jit[a] - cells[b].c[1] - jit[b]);
     const out = new Array(cells.length);
     for (const i of idx) {
       const c = cells[i]; const yb = c.c[1] + R[1]; // altura sobre la tabla
-      const spread = 1 + 0.55 * (yb / (2 * R[1])) + 0.15 * rr();
+      const spread = 1 + 0.3 * (yb / (2 * R[1])) + 0.15 * rr();
       let gx = Math.round((c.c[0] * spread + (rr() - 0.5) * cs) / cs) + off, gz = Math.round((c.c[2] * spread + (rr() - 0.5) * cs) / cs) + off;
       for (let it = 0; it < 40; it++) { // rueda hacia el vecino más bajo si el desnivel supera ~1 cubo
-        let best = null, bh = Hm[gx * G + gz] - cs * 0.9;
+        let best = null, bh = Hm[gx * G + gz] - cs * 1.05;
         for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) { const h = Hm[(gx + dx) * G + gz + dz]; if (h < bh) { bh = h; best = [dx, dz]; } }
         if (!best) break; gx += best[0]; gz += best[1];
       }
@@ -117,8 +117,8 @@ export function run(cfg) {
   const Q = { 0: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -Math.PI / 2, 0)), 2: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0)) };
   Q[1] = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0)));
   const top = 2 * R[1] + 0.3;
-  function poseStart(c) { const { a, p } = seq[c]; if (a === 0) return [new THREE.Vector3(p, top, 0), Q[0]]; if (a === 2) return [new THREE.Vector3(0, top, p), Q[2]]; return [new THREE.Vector3(R[0] + 0.12, p + R[1], -0.1), Q[1]]; }
-  function poseEnd(c) { const { a, p } = seq[c]; if (a === 0) return [new THREE.Vector3(p, 0.006, 0), Q[0]]; if (a === 2) return [new THREE.Vector3(0, 0.006, p), Q[2]]; return [new THREE.Vector3(-R[0] - 0.15, p + R[1], -0.1), Q[1]]; }
+  function poseStart(c) { const { a, p } = seq[c]; if (a === 0) return [new THREE.Vector3(p, top, 0), Q[0]]; if (a === 2) return [new THREE.Vector3(0.15, top, p), Q[2]]; return [new THREE.Vector3(R[0] + 0.12, p + R[1], -0.1), Q[1]]; }
+  function poseEnd(c) { const { a, p } = seq[c]; if (a === 0) return [new THREE.Vector3(p, 0.006, 0), Q[0]]; if (a === 2) return [new THREE.Vector3(0.15, 0.006, p), Q[2]]; return [new THREE.Vector3(-R[0] - 0.15, p + R[1], -0.1), Q[1]]; }
   const rest = [new THREE.Vector3(1.6, top + 0.4, 0.3), Q[2]];
   function knifePose(t, obj) {
     let c = nDone(t); // corte en curso = c
@@ -173,7 +173,7 @@ export function run(cfg) {
       m4.setPosition(cc.x - rc.x + x, cc.y - rc.y + y, cc.z - rc.z + z); pieces.setMatrix(i, m4);
     }
     pieces.commit();
-    const cu = E.smooth(E.win(t, tC, tC + collapseDur * 0.8)); shadow.material.opacity = 0.7 * (1 - cu); shadowPile.material.opacity = 0.75 * cu;
+    const cu = E.smooth(E.win(t, tC, tC + collapseDur * 0.8)); shadow.material.opacity = 0.5 * (1 - cu); shadowPile.material.opacity = 0.4 * cu;
     // cuchillo + fantasmas (desenfoque de movimiento cuando hay varios cortes por fotograma)
     knifePose(t, knife.main); knife.main.visible = t < T[N - 1] + 0.6;
     const r = rateAt(t), fr = 1 / 30; const nG = t < tEnd && r > 9 ? knife.ghosts.length : 0;

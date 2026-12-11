@@ -1,27 +1,28 @@
 #!/usr/bin/env python3
-"""portada.py <fotograma.jpg> <salida.png> <titulo_ep> <linea1> <linea2>"""
+"""portada.py <fotograma.jpg> <salida.png> "LINEA 1" "LINEA 2 (roja)" "NÚMERO GRANDE" "subtexto" """
 import sys
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
-src, out, ep, l1, l2 = sys.argv[1:6]
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+src, out, l1, l2, big, sub = sys.argv[1:7]
 F = __file__.rsplit('/', 1)[0] + '/fonts/'
 im = Image.open(src).convert('RGB').resize((1080, 1920))
-im = ImageEnhance.Brightness(im).enhance(1.25)
+im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.15)).enhance(1.05)
 d = ImageDraw.Draw(im, 'RGBA')
-for y in range(0, 700):  # degradado arriba y abajo
-    a = int(200 * (1 - y / 700)); d.line([(0, y), (1080, y)], fill=(0, 0, 0, a)); d.line([(0, 1919 - y), (1080, 1919 - y)], fill=(0, 0, 0, a))
-cre = lambda s: ImageFont.truetype(F + 'Creepster-Regular.ttf', s)
-eli = lambda s: ImageFont.truetype(F + 'SpecialElite-Regular.ttf', s)
-def ctext(y, s, f, fill, glow=None):
+# tapa el HUD del vídeo con un degradado oscuro arriba
+for y in range(0, 900):
+    a = int(250 * min(1, max(0, (900 - y) / 300))); d.line([(0, y), (1080, y)], fill=(8, 9, 12, a))
+B = lambda s: ImageFont.truetype(F + 'InterDisplay-Black.otf', s)
+X = lambda s: ImageFont.truetype(F + 'InterDisplay-ExtraBold.otf', s)
+def ctext(y, s, f, fill, stroke=8):
     w = d.textlength(s, font=f); x = (1080 - w) / 2
-    if glow:
-        g = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).text((x, y), s, font=f, fill=glow)
-        im.paste(g.filter(ImageFilter.GaussianBlur(18)), (0, 0), g.filter(ImageFilter.GaussianBlur(18)))
-    d.text((x + 6, y + 8), s, font=f, fill=(0, 0, 0, 230)); d.text((x, y), s, font=f, fill=fill)
-ctext(150, 'LA CASA', cre(300), (190, 14, 14), glow=(255, 0, 0, 255))
-ctext(470, ep, eli(70), (235, 228, 210))
-# etiqueta roja
-f = eli(64); w = d.textlength(l1, font=f)
-d.rounded_rectangle([(1080 - w) / 2 - 36, 1500, (1080 + w) / 2 + 36, 1600], 18, fill=(161, 11, 11, 235))
-d.text(((1080 - w) / 2, 1512), l1, font=f, fill='white')
-ctext(1640, l2, eli(52), (230, 222, 205))
+    d.text((x, y + 10), s, font=f, fill=(0, 0, 0, 160), stroke_width=stroke, stroke_fill=(0, 0, 0, 160))
+    d.text((x, y), s, font=f, fill=fill, stroke_width=stroke, stroke_fill=(0, 0, 0))
+def fit(s, font, maxw, size):
+    while d.textlength(s, font=font(size)) > maxw and size > 40: size -= 4
+    return font(size)
+ctext(150, l1, fit(l1, B, 980, 150), (255, 255, 255))
+ctext(330, l2, fit(l2, B, 980, 150), (255, 75, 75))
+ctext(560, big, fit(big, B, 1000, 170), (255, 216, 74), 10)
+f = X(56); w = d.textlength(sub, font=f)
+d.rounded_rectangle([(1080 - w) / 2 - 34, 790, (1080 + w) / 2 + 34, 880], 22, fill=(255, 75, 75, 240))
+d.text(((1080 - w) / 2, 800), sub, font=f, fill='white')
 im.save(out); print('ok', out)

@@ -137,9 +137,9 @@ export class Pieces {
     geo.setAttribute('aPlane', this.aPlane); geo.setAttribute('aBMin', this.aBMin); geo.setAttribute('aBMax', this.aBMax); geo.setAttribute('aSeed', this.aSeed); geo.setAttribute('aTint', this.aTint);
     this.uniforms = {
       uPlanes: { value: this.planeTex }, uTW: { value: this.TW }, uRad: { value: new THREE.Vector3(...radii) }, uGap: { value: gap },
-      uKey: { value: new THREE.Vector3(3, 6, 4).normalize() }, uKeyCol: { value: new THREE.Color(1, 0.95, 0.88).multiplyScalar(2.4) },
+      uKey: { value: new THREE.Vector3(3, 6, 4).normalize() }, uKeyCol: { value: new THREE.Color(1, 0.95, 0.88).multiplyScalar(1.9) },
       uRim: { value: new THREE.Vector3(-4, 3, -5).normalize() }, uRimCol: { value: new THREE.Color(0.75, 0.85, 1).multiplyScalar(1.0) },
-      uSky: { value: new THREE.Color(0.55, 0.6, 0.7) }, uGround: { value: new THREE.Color(0.18, 0.13, 0.09) },
+      uSky: { value: new THREE.Color(0.42, 0.46, 0.55) }, uGround: { value: new THREE.Color(0.18, 0.13, 0.09) },
       uFloorY: { value: -1e9 },
     };
     const mat = new THREE.ShaderMaterial({
@@ -186,8 +186,8 @@ export class Pieces {
           float dk = max(dot(N, uKey), 0.0), dr = max(dot(N, uRim), 0.0);
           vec3 amb = mix(uGround, uSky, N.y * 0.5 + 0.5);
           float sh = 2.0 / max(rough * rough, 0.002);
-          float sk = pow(max(dot(N, normalize(uKey + V)), 0.0), sh) * spec * (sh + 2.0) / 8.0;
-          float sr = pow(max(dot(N, normalize(uRim + V)), 0.0), sh) * spec * (sh + 2.0) / 8.0;
+          float sk = pow(max(dot(N, normalize(uKey + V)), 0.0), sh) * spec * min((sh + 2.0) / 8.0, 3.0);
+          float sr = pow(max(dot(N, normalize(uRim + V)), 0.0), sh) * spec * min((sh + 2.0) / 8.0, 3.0);
           float fr = pow(1.0 - max(dot(N, V), 0.0), 5.0);
           // oclusión aproximada: zonas bajas y caras interiores algo más oscuras
           float ao = mix(0.7, 1.0, smoothstep(-1.0, 0.4, p.y / uRad.y));
